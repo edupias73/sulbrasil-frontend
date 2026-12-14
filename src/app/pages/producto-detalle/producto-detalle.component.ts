@@ -17,35 +17,39 @@ export class ProductoDetalleComponent implements OnInit {
 
   readonly tabActiva = signal<TabActiva>('aplicaciones');
   readonly fotoAtual = signal<string | null>(null);
+  readonly zoomAbierto = signal(false);
+  readonly codigoCopiado = signal<string | null>(null);
+  readonly fotoConErro = signal(false);
 
-  constructor(
-    readonly carrito: CarritoService,
-  ) {}
+  constructor(readonly carrito: CarritoService) {}
 
   get galeriaCompletas(): string[] {
-    const urls = this.produto.galeria && this.produto.galeria.length > 0 
-                 ? this.produto.galeria 
-                 : (this.produto.urlImagen ? [this.produto.urlImagen] : []);
-    
-    return urls.map(u => {
-       if (u.startsWith('http')) return u;
-       return environment.apiUrl.replace('/api/produtos/buscar', '') + u;
-    });
+    const base = environment.apiUrl.replace('/api/produtos/buscar', '');
+    const bruto =
+      this.produto.galeria && this.produto.galeria.length > 0
+        ? this.produto.galeria
+        : this.produto.urlImagen
+          ? [this.produto.urlImagen]
+          : [];
+
+    const unicas: string[] = [];
+    for (const u of bruto) {
+      if (!u || !u.trim()) continue;
+      const full = u.startsWith('http') || u.startsWith('blob:') || u.startsWith('data:') ? u : base + u;
+      if (!unicas.includes(full)) unicas.push(full);
+    }
+    return unicas;
   }
 
-  get imagenCompleta(): string | null {
-     const urls = this.galeriaCompletas;
-     return urls.length > 0 ? urls[0] : null;
-  }
-
-  ngOnInit() {
+  ngOnInit(): void {
     const galeria = this.galeriaCompletas;
     if (galeria.length > 0) {
       this.fotoAtual.set(galeria[0]);
     }
   }
 
-  mudarFoto(url: string) {
+  mudarFoto(url: string): void {
+    this.fotoConErro.set(false);
     this.fotoAtual.set(url);
   }
 
@@ -53,16 +57,19 @@ export class ProductoDetalleComponent implements OnInit {
     this.tabActiva.set(tab);
   }
 
+  copiarCodigo(codigo: string): void {
+    if (!codigo) return;
+    void navigator.clipboard?.writeText(codigo);
+    this.codigoCopiado.set(codigo);
+    setTimeout(() => {
+      if (this.codigoCopiado() === codigo) this.codigoCopiado.set(null);
+    }, 1800);
+  }
+
   formatearAnos(anoInicio?: number | null, anoFim?: number | null): string {
-    if (anoInicio && anoFim) {
-      return `${anoInicio} – ${anoFim}`;
-    }
-    if (anoInicio) {
-      return `Desde ${anoInicio}`;
-    }
-    if (anoFim) {
-      return `Hasta ${anoFim}`;
-    }
+    if (anoInicio && anoFim) return `${anoInicio} – ${anoFim}`;
+    if (anoInicio) return `Desde ${anoInicio}`;
+    if (anoFim) return `Hasta ${anoFim}`;
     return '—';
   }
 
@@ -74,4 +81,4 @@ export class ProductoDetalleComponent implements OnInit {
   cerrarModal(): void {
     this.cerrar.emit();
   }
-} 
+}

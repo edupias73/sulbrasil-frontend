@@ -1,32 +1,35 @@
 @import 'tailwindcss';
 
 @theme {
-  /* Identidade Visual Sulbrasil */
-  --color-brand-navy-900: #0a1f44;
-  --color-brand-navy-800: #123063;
-  --color-brand-navy-700: #1b448a;
-  --color-brand-amber: #ffcc00;
-  --color-brand-red: #d32f2f;
+  /* Identidade Visual SulBrasil — extraída da logo oficial */
+  --color-brand-navy-950: #04122b;
+  --color-brand-navy-900: #071e46;
+  --color-brand-navy-800: #0d2d66;
+  --color-brand-navy-700: #164494;
+  --color-brand-navy-600: #1e5ec4;
+  --color-brand-electric: #38bdf8;
+  --color-brand-amber: #ffcf00;
+  --color-brand-amber-dark: #d98200;
+  --color-brand-orange: #ff8c00;
+  --color-brand-red: #dc2626;
   --color-brand-whatsapp: #25d366;
-  --color-brand-whatsapp-dark: #1ebe5a;
+  --color-brand-whatsapp-dark: #1da851;
 }
 
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 6rem;
 }
 
 html, body {
   @apply antialiased min-h-screen;
-  /* Sem bloqueio de overflow aqui para não quebrar a rodinha do mouse */
 }
 
 body {
-  @apply bg-slate-50 text-slate-800 font-[Inter,sans-serif];
+  @apply bg-slate-100 text-slate-800 font-[Inter,sans-serif];
   -webkit-tap-highlight-color: transparent;
-  /* Sem overscroll-behavior aqui */
 }
 
 /* Evita zoom automático no iOS ao focar inputs */
@@ -35,7 +38,9 @@ input, select, textarea {
 }
 
 @media (min-width: 640px) {
-  input, select, textarea { font-size: inherit; }
+  input, select, textarea {
+    font-size: inherit;
+  }
 }
 
 /* Áreas seguras e áreas de toque para Mobile */
@@ -60,10 +65,42 @@ input, select, textarea {
   overscroll-behavior: contain;
 }
 
-/* Fundo do Header de Raios */
-.bg-header-pattern {
-  background-image: url('/assets/Captura de tela 2026-07-28 112419.png');
-  background-size: cover;
-  background-position: center;
-  box-shadow: inset 0 0 0 2000px rgba(10, 31, 68, 0.85);
+/* Fundo elétrico inspirado na logo SulBrasil */
+.bg-electric-hero {
+  background-color: #071e46;
+  background-image:
+    radial-gradient(ellipse 80% 70% at 85% 20%, rgba(56, 189, 248, 0.24), transparent 60%),
+    radial-gradient(ellipse 60% 60% at 15% 85%, rgba(255, 207, 0, 0.14), transparent 55%),
+    linear-gradient(135deg, #04122b 0%, #071e46 48%, #0f367a 100%);
+}
+
+.bg-electric-header {
+  background-color: #071e46;
+  background-image:
+    radial-gradient(ellipse 50% 120% at 80% 0%, rgba(56, 189, 248, 0.16), transparent 70%),
+    linear-gradient(90deg, #04122b 0%, #071e46 50%, #0d2d66 100%);
+}
+
+/* Utilitários que os templates utilizam */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 0.28s ease-out both;
 }

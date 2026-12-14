@@ -1,4 +1,4 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
 import { environment } from '../../environments/environment';
@@ -35,17 +35,19 @@ export class AdminContenidoService {
   }
 
   guardarProducto(codigoInterno: string, datos: ContenidoProducto): Observable<void> {
+    const params = new HttpParams().set('codigo', codigoInterno);
     return this.http.patch<void>(
-      `${environment.adminApiUrl}/productos/${encodeURIComponent(codigoInterno)}`,
+      `${environment.adminApiUrl}/productos`,
       datos,
-      { headers: this.headersAdmin() },
+      { headers: this.headersAdmin(), params },
     );
   }
-  
-eliminarProducto(codigoInterno: string): Observable<void> {
+
+  eliminarProducto(codigoInterno: string): Observable<void> {
+    const params = new HttpParams().set('codigo', codigoInterno);
     return this.http.delete<void>(
-      `${environment.adminApiUrl}/productos/${encodeURIComponent(codigoInterno)}`,
-      { headers: this.headersAdmin() }
+      `${environment.adminApiUrl}/productos`,
+      { headers: this.headersAdmin(), params },
     );
   }
 

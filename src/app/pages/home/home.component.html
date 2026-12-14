@@ -1,22 +1,73 @@
-<!-- HEADER MANTIDO (IGUAL AO ANTERIOR, MAS AGORA COM FONTAWESOME FUNCIONANDO) -->
-<header class="bg-brand-navy-800 sticky top-0 z-40 shadow-md">
-  <div class="max-w-7xl mx-auto px-4 py-3 sm:py-4">
-    <div class="flex items-center justify-between gap-4 sm:gap-8">
-      <a href="/" class="shrink-0"><img src="logo1.jpg-removebg-preview.png" alt="Sulbrasil" class="h-10 sm:h-12 w-auto" /></a>
+<!-- TOP BAR INFORMATIVA (DESKTOP) -->
+<div class="hidden sm:block bg-brand-navy-950 text-slate-300 text-xs border-b border-white/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between">
+    <div class="flex items-center gap-5">
+      <span class="flex items-center gap-1.5">
+        <i class="fa-solid fa-bolt text-brand-amber"></i>
+        <strong class="text-white">SulBrasil</strong> Import y Export · Piezas Eléctricas Automotivas
+      </span>
+      <span class="hidden md:flex items-center gap-1.5 text-slate-400">
+        <i class="fa-solid fa-location-dot text-brand-electric"></i>
+        Ciudad del Este, Alto Paraná, Paraguay
+      </span>
+    </div>
+    <div class="flex items-center gap-4">
+      <span class="text-brand-amber font-semibold">Venta Mayorista y Minorista</span>
+      <a
+        href="https://wa.me/595983798964"
+        target="_blank"
+        rel="noopener"
+        class="flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-semibold transition"
+      >
+        <i class="fa-brands fa-whatsapp text-sm"></i> +595 983 798964
+      </a>
+    </div>
+  </div>
+</div>
 
+<!-- HEADER PRINCIPAL -->
+<header class="bg-electric-header sticky top-0 z-40 shadow-lg border-b border-brand-amber/20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
+    <div class="flex items-center justify-between gap-3 sm:gap-6">
+      <!-- Logo -->
+      <button type="button" (click)="limpiarFiltros()" class="shrink-0 flex items-center cursor-pointer focus:outline-none">
+        <img src="logo1.jpg-removebg-preview.png" alt="SulBrasil Repuestos" class="h-10 sm:h-12 w-auto drop-shadow" />
+      </button>
+
+      <!-- Busca Desktop -->
       <div class="hidden sm:block flex-1 max-w-3xl relative">
-        <input type="search" [formControl]="busqueda" placeholder="Buscar por código interno, repuesto, marca o vehículo..." class="w-full h-12 rounded-lg bg-white pl-4 pr-12 text-slate-800 outline-none focus:ring-2 focus:ring-brand-amber shadow-inner" />
-        <div class="absolute right-0 top-0 h-12 w-14 flex items-center justify-center bg-brand-amber rounded-r-lg text-brand-navy-900 text-lg">
+        <input
+          type="search"
+          [formControl]="busqueda"
+          placeholder="Buscar por código interno, código OEM, repuesto, marca o vehículo..."
+          class="w-full h-12 rounded-xl bg-white pl-4 pr-20 text-sm text-slate-800 placeholder:text-slate-400 outline-none ring-2 ring-transparent focus:ring-brand-amber shadow-inner transition"
+        />
+        @if (busqueda.value) {
+          <button
+            type="button"
+            (click)="busqueda.setValue('')"
+            title="Limpiar búsqueda"
+            class="absolute right-14 top-0 h-12 w-9 flex items-center justify-center text-slate-400 hover:text-slate-700 cursor-pointer"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        }
+        <div class="absolute right-0 top-0 h-12 w-13 flex items-center justify-center bg-brand-amber rounded-r-xl text-brand-navy-950 text-lg font-bold">
           <i class="fa-solid fa-magnifying-glass"></i>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 sm:gap-4 shrink-0">
-        <button type="button" (click)="toggleCarrito()" class="relative flex h-10 px-3 sm:px-4 items-center justify-center gap-2 rounded-lg bg-white/10 text-white hover:bg-white/20 transition">
-          <i class="fa-solid fa-cart-shopping text-lg"></i>
-          <span class="hidden sm:inline font-bold">Lista de Pedido</span>
+      <!-- Botão Lista de Pedido -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          (click)="toggleCarrito()"
+          class="relative flex h-11 px-3.5 sm:px-4 items-center justify-center gap-2.5 rounded-xl bg-white/10 border border-white/15 text-white hover:bg-brand-amber hover:text-brand-navy-950 hover:border-brand-amber transition-all cursor-pointer font-bold"
+        >
+          <i class="fa-solid fa-clipboard-list text-lg"></i>
+          <span class="hidden sm:inline text-sm">Lista de Pedido</span>
           @if (carrito.cantidadItems() > 0) {
-            <span class="absolute -right-2 -top-2 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-brand-red px-1.5 text-xs font-bold text-white shadow">
+            <span class="absolute -right-2 -top-2 flex h-5 min-w-[22px] items-center justify-center rounded-full bg-brand-red px-1.5 text-[11px] font-extrabold text-white shadow ring-2 ring-brand-navy-900">
               {{ carrito.cantidadItems() }}
             </span>
           }
@@ -24,182 +75,454 @@
       </div>
     </div>
 
-    <!-- Barra Mobile -->
+    <!-- Busca Mobile -->
     <div class="mt-3 sm:hidden relative">
-      <input type="search" [value]="busqueda.value" (input)="busqueda.setValue($any($event.target).value)" placeholder="Buscar repuestos..." class="w-full h-11 rounded-lg bg-white pl-4 pr-12 text-slate-800 outline-none shadow-inner" />
-      <div class="absolute right-0 top-0 h-11 w-12 flex items-center justify-center bg-brand-amber rounded-r-lg text-brand-navy-900">
+      <input
+        type="search"
+        [formControl]="busqueda"
+        placeholder="Buscar código, repuesto, marca o vehículo..."
+        class="w-full h-11 rounded-xl bg-white pl-4 pr-18 text-slate-800 placeholder:text-slate-400 outline-none shadow-inner"
+      />
+      @if (busqueda.value) {
+        <button
+          type="button"
+          (click)="busqueda.setValue('')"
+          class="absolute right-12 top-0 h-11 w-8 flex items-center justify-center text-slate-400"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      }
+      <div class="absolute right-0 top-0 h-11 w-12 flex items-center justify-center bg-brand-amber rounded-r-xl text-brand-navy-950">
         <i class="fa-solid fa-magnifying-glass"></i>
       </div>
     </div>
   </div>
 
-  <div class="bg-brand-navy-900 border-t border-white/10 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4">
-      <div class="flex overflow-x-auto hide-scrollbar gap-6 py-3 text-sm font-medium text-slate-300">
-        <button (click)="seleccionarSeccion(null)" class="whitespace-nowrap hover:text-white transition" [class.text-brand-amber]="!seccionActiva() && !busqueda.value">
-          <i class="fa-solid fa-border-all mr-1"></i> Todo
+  <!-- BARRA DE CATEGORIAS -->
+  <nav class="bg-brand-navy-950/90 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex overflow-x-auto hide-scrollbar gap-1.5 sm:gap-2 py-2 text-xs sm:text-sm font-semibold text-slate-300">
+        <button
+          type="button"
+          (click)="limpiarFiltros()"
+          class="whitespace-nowrap px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 cursor-pointer"
+          [class]="!seccionActiva() && !busqueda.value ? 'bg-brand-amber text-brand-navy-950 font-bold shadow-sm' : 'hover:bg-white/10 hover:text-white'"
+        >
+          <i class="fa-solid fa-house"></i> Inicio
         </button>
         @for (sec of secciones; track sec.id) {
-          <button (click)="seleccionarSeccion(sec.id)" class="whitespace-nowrap hover:text-white transition flex items-center gap-2" [class.text-brand-amber]="seccionActiva() === sec.id">
-            <i [class]="sec.icono"></i> {{ sec.nombre }}
+          <button
+            type="button"
+            (click)="seleccionarSeccion(sec.id)"
+            class="whitespace-nowrap px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 cursor-pointer"
+            [class]="seccionActiva() === sec.id ? 'bg-brand-amber text-brand-navy-950 font-bold shadow-sm' : 'hover:bg-white/10 hover:text-white'"
+          >
+            <i [class]="sec.icono" class="text-xs opacity-90"></i> {{ sec.nombre }}
           </button>
         }
       </div>
     </div>
-  </div>
+  </nav>
 </header>
 
-<main class="min-h-[80vh] bg-slate-100 pb-20">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6">
+<main class="min-h-[75vh] bg-slate-100 pb-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 sm:pt-7">
 
+    <!-- TELA INICIAL (SEM BUSCA/CATEGORIA ATIVA) -->
     @if (mostrarEstadoVacio()) {
-      
-      <!-- O NOVO CARROSSEL DINÂMICO CORRIGIDO -->
+
+      <!-- CARROSSEL DE BANNERS DINÂMICO -->
       @if (banners().length > 0) {
-        <section class="mb-10 rounded-2xl overflow-hidden shadow-lg relative h-[250px] sm:h-[400px] group bg-black">
+        <section
+          class="mb-8 rounded-2xl overflow-hidden shadow-xl relative h-[220px] sm:h-[380px] lg:h-[420px] group bg-brand-navy-950 border border-brand-navy-800/30"
+          (mouseenter)="carouselPausado.set(true)"
+          (mouseleave)="carouselPausado.set(false)"
+        >
           @for (banner of banners(); track banner.id || $index; let i = $index) {
-             <div class="absolute inset-0 transition-opacity duration-700 ease-in-out" 
-                  [class.opacity-0]="slideActivo() !== i" 
-                  [class.opacity-100]="slideActivo() === i || (slideActivo() == null && i === 0)">
-                @if (banner.tipo === 'video') {
-                   <video [src]="construirUrl(banner.url || banner.imagen)" autoplay loop muted playsinline class="w-full h-full object-cover"></video>
-                } @else {
-                   <!-- CORREÇÃO: URL vs Imagen com construirUrl -->
-                   <img [src]="construirUrl(banner.url || banner.imagen)" class="w-full h-full object-cover" />
-                }
-             </div>
+            <div
+              class="absolute inset-0 transition-opacity duration-700 ease-in-out"
+              [class.opacity-0]="slideActivo() !== i"
+              [class.pointer-events-none]="slideActivo() !== i"
+              [class.opacity-100]="slideActivo() === i"
+            >
+              @if (banner.tipo === 'video') {
+                <video [src]="construirUrl(banner.url || banner.imagen)" autoplay loop muted playsinline class="w-full h-full object-cover"></video>
+              } @else {
+                <img [src]="construirUrl(banner.url || banner.imagen)" alt="Promoción SulBrasil" class="w-full h-full object-cover" />
+              }
+            </div>
           }
-          <!-- Bolinhas de Navegação -->
-          <div class="absolute bottom-4 left-0 right-0 flex justify-center gap-2 z-10">
-             @for (banner of banners(); track banner.id || $index; let i = $index) {
-                <button (click)="mudarSlide(i)" class="h-2 rounded-full transition-all shadow-md" [class]="slideActivo() === i ? 'w-8 bg-brand-amber' : 'w-2 bg-white/70'"></button>
-             }
-          </div>
+
+          @if (banners().length > 1) {
+            <button
+              type="button"
+              (click)="anteriorSlide()"
+              aria-label="Slide anterior"
+              class="absolute left-3 top-1/2 -translate-y-1/2 z-10 h-10 w-10 rounded-full bg-brand-navy-950/60 text-white hover:bg-brand-amber hover:text-brand-navy-950 backdrop-blur-sm transition flex items-center justify-center sm:opacity-0 sm:group-hover:opacity-100 cursor-pointer"
+            >
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button
+              type="button"
+              (click)="siguienteSlide()"
+              aria-label="Siguiente slide"
+              class="absolute right-3 top-1/2 -translate-y-1/2 z-10 h-10 w-10 rounded-full bg-brand-navy-950/60 text-white hover:bg-brand-amber hover:text-brand-navy-950 backdrop-blur-sm transition flex items-center justify-center sm:opacity-0 sm:group-hover:opacity-100 cursor-pointer"
+            >
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+            <div class="absolute bottom-4 left-0 right-0 flex justify-center gap-2 z-10">
+              @for (banner of banners(); track banner.id || $index; let i = $index) {
+                <button
+                  type="button"
+                  (click)="mudarSlide(i)"
+                  class="h-2.5 rounded-full transition-all shadow cursor-pointer"
+                  [class]="slideActivo() === i ? 'w-8 bg-brand-amber' : 'w-2.5 bg-white/60 hover:bg-white'"
+                ></button>
+              }
+            </div>
+          }
         </section>
       } @else {
-        <!-- Banner Padrão caso não haja fotos no admin -->
-        <section class="mb-10 rounded-2xl overflow-hidden shadow-lg bg-brand-navy-900 relative">
-          <div class="flex overflow-x-auto snap-x snap-mandatory hide-scrollbar">
-            <div class="min-w-full snap-center relative flex items-center justify-between p-8 sm:p-12 aspect-[21/9] sm:aspect-[32/9] bg-gradient-to-r from-brand-navy-900 to-blue-900">
-              <div class="relative z-10 max-w-xl text-left">
-                <span class="inline-block bg-brand-red text-white text-xs font-bold px-3 py-1 rounded uppercase tracking-wider mb-3">Piezas Eléctricas</span>
-                <h2 class="text-3xl sm:text-5xl font-extrabold text-white mb-4 leading-tight">Venta Mayorista y Minorista</h2>
-                <button (click)="busqueda.setValue('alternador')" class="bg-brand-amber text-brand-navy-900 font-bold px-6 py-3 rounded-lg hover:bg-brand-amber-dark transition shadow-lg">
-                  Explorar Catálogo <i class="fa-solid fa-arrow-right ml-2"></i>
+        <!-- HERO PADRÃO COM IDENTIDADE DA LOGO SULBRASIL -->
+        <section class="mb-8 rounded-2xl overflow-hidden shadow-xl bg-electric-hero relative border border-brand-electric/20">
+          <div class="relative z-10 px-6 py-10 sm:px-12 sm:py-14 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+            <div class="max-w-2xl">
+              <span class="inline-flex items-center gap-2 bg-brand-amber text-brand-navy-950 text-xs font-extrabold px-3.5 py-1.5 rounded-full uppercase tracking-wider mb-4 shadow">
+                <i class="fa-solid fa-bolt"></i> Piezas Eléctricas Automotivas
+              </span>
+              <h1 class="text-3xl sm:text-5xl font-black text-white leading-tight tracking-tight">
+                Potencia y precisión para tu <span class="text-brand-amber">taller y vehículo</span>
+              </h1>
+              <p class="mt-3 text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed">
+                Especialistas en alternadores, motores de arranque, reguladores, placas, solenoides y repuestos eléctricos. Venta mayorista y minorista en Ciudad del Este.
+              </p>
+              <div class="mt-6 flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  (click)="seleccionarSeccion('alternadores')"
+                  class="bg-brand-amber text-brand-navy-950 font-extrabold px-6 py-3.5 rounded-xl hover:bg-amber-300 transition shadow-lg shadow-amber-500/20 flex items-center gap-2 cursor-pointer"
+                >
+                  <i class="fa-solid fa-bolt"></i> Ver Alternadores
+                </button>
+                <button
+                  type="button"
+                  (click)="seleccionarSeccion('arranques')"
+                  class="bg-white/10 border border-white/20 text-white font-bold px-6 py-3.5 rounded-xl hover:bg-white/20 transition flex items-center gap-2 cursor-pointer"
+                >
+                  <i class="fa-solid fa-car-battery text-brand-amber"></i> Ver Arranques
                 </button>
               </div>
-              <i class="fa-solid fa-car-battery absolute right-10 top-1/2 -translate-y-1/2 text-[150px] sm:text-[250px] text-white/5 rotate-12 pointer-events-none"></i>
+            </div>
+
+            <div class="hidden lg:flex items-center justify-center relative shrink-0">
+              <div class="h-44 w-44 rounded-3xl bg-white/5 border border-brand-electric/30 backdrop-blur-sm flex items-center justify-center shadow-2xl rotate-3">
+                <i class="fa-solid fa-bolt text-8xl text-brand-amber drop-shadow-[0_0_25px_rgba(255,207,0,0.45)]"></i>
+              </div>
             </div>
           </div>
         </section>
       }
 
+      <!-- FAIXA DE CONFIANÇA / DIFERENCIAIS -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-10">
+        <div class="flex items-center gap-3 rounded-xl bg-white p-3.5 sm:p-4 border border-slate-200/80 shadow-xs">
+          <div class="h-10 w-10 shrink-0 rounded-lg bg-brand-navy-900 text-brand-amber flex items-center justify-center text-base">
+            <i class="fa-solid fa-barcode"></i>
+          </div>
+          <div>
+            <p class="text-xs sm:text-sm font-extrabold text-brand-navy-900">Códigos OEM</p>
+            <p class="text-[11px] text-slate-500">Búsqueda por equivalencia</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 rounded-xl bg-white p-3.5 sm:p-4 border border-slate-200/80 shadow-xs">
+          <div class="h-10 w-10 shrink-0 rounded-lg bg-brand-navy-900 text-brand-amber flex items-center justify-center text-base">
+            <i class="fa-solid fa-boxes-stacked"></i>
+          </div>
+          <div>
+            <p class="text-xs sm:text-sm font-extrabold text-brand-navy-900">Mayorista y Minorista</p>
+            <p class="text-[11px] text-slate-500">Precios competitivos</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 rounded-xl bg-white p-3.5 sm:p-4 border border-slate-200/80 shadow-xs">
+          <div class="h-10 w-10 shrink-0 rounded-lg bg-brand-navy-900 text-brand-electric flex items-center justify-center text-base">
+            <i class="fa-solid fa-bolt"></i>
+          </div>
+          <div>
+            <p class="text-xs sm:text-sm font-extrabold text-brand-navy-900">Especialistas Eléctricos</p>
+            <p class="text-[11px] text-slate-500">Línea liviana y pesada</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 rounded-xl bg-white p-3.5 sm:p-4 border border-slate-200/80 shadow-xs">
+          <div class="h-10 w-10 shrink-0 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-base">
+            <i class="fa-brands fa-whatsapp"></i>
+          </div>
+          <div>
+            <p class="text-xs sm:text-sm font-extrabold text-brand-navy-900">Pedido Directo</p>
+            <p class="text-[11px] text-slate-500">Presupuesto al instante</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPLORAR POR SEÇÕES -->
       <section>
-        <h3 class="text-xl font-bold text-slate-800 mb-6 flex items-center gap-2">
-          <i class="fa-solid fa-layer-group text-brand-amber-dark"></i> Explorar por Secciones
-        </h3>
-        <div class="grid grid-cols-2 gap-4 xs:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+        <div class="flex items-center justify-between mb-5">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-black text-brand-navy-900 flex items-center gap-2.5">
+              <span class="h-7 w-1.5 rounded-full bg-brand-amber inline-block"></span>
+              Explorar por Categorías
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5 ml-4">Seleccione una línea de repuestos eléctricos</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
           @for (sec of secciones; track sec.id) {
-            <button type="button" (click)="seleccionarSeccion(sec.id)" class="group flex flex-col items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white p-6 shadow-sm hover:border-brand-amber hover:shadow-md transition-all active:scale-95">
-              <div class="flex h-14 w-14 items-center justify-center rounded-full bg-slate-50 text-3xl text-brand-navy-700 group-hover:bg-brand-amber/10 group-hover:text-brand-amber-dark transition-colors">
+            <button
+              type="button"
+              (click)="seleccionarSeccion(sec.id)"
+              class="group flex flex-col items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs hover:border-brand-amber hover:shadow-md hover:-translate-y-0.5 transition-all active:scale-95 cursor-pointer"
+            >
+              <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-navy-900/5 text-2xl sm:text-3xl text-brand-navy-800 group-hover:bg-brand-navy-900 group-hover:text-brand-amber transition-colors">
                 <i [class]="sec.icono"></i>
               </div>
-              <span class="text-sm font-bold text-slate-700">{{ sec.nombre }}</span>
+              <span class="text-sm font-bold text-slate-700 group-hover:text-brand-navy-900">{{ sec.nombre }}</span>
             </button>
           }
         </div>
       </section>
-    } 
+    } @else {
+      <!-- BARRA DE CONTEXTO DOS RESULTADOS -->
+      <div class="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white border border-slate-200 px-4 py-3.5 shadow-xs">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            (click)="limpiarFiltros()"
+            class="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 px-3 py-1.5 text-xs font-bold text-slate-700 transition cursor-pointer"
+          >
+            <i class="fa-solid fa-arrow-left"></i> Inicio
+          </button>
 
-  <!-- GRID DE PRODUTOS -->
-      @if (mostrarSinResultados()) {
-        <div class="py-20 text-center animate-fade-in">
-          <i class="fa-solid fa-box-open text-6xl text-slate-300 mb-4"></i>
-          <h3 class="text-xl font-bold text-slate-700">Ningún repuesto encontrado</h3>
-          <p class="text-slate-500 mt-2">Intenta buscar con otros términos o verifica la categoría.</p>
+          @if (seccionActual(); as sec) {
+            <span class="inline-flex items-center gap-1.5 rounded-lg bg-brand-navy-900 text-brand-amber px-3 py-1.5 text-xs font-bold">
+              <i [class]="sec.icono"></i> {{ sec.nombre }}
+            </span>
+          }
+
+          @if (busqueda.value.trim()) {
+            <span class="text-xs sm:text-sm text-slate-600">
+              Buscando: <strong class="text-brand-navy-900">"{{ busqueda.value.trim() }}"</strong>
+            </span>
+          }
+
+          @if (!cargando() && !error()) {
+            <span class="text-xs font-bold text-slate-400">
+              · {{ productosOrdenados().length }} pieza(s)
+            </span>
+          }
         </div>
-      }
 
-      @if (productos().length > 0) {
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-6 mt-6 animate-fade-in">
-          @for (p of productos(); track p.id) {
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-md hover:border-brand-amber transition-all flex flex-col cursor-pointer group" (click)="abrirDetalle(p)">
-              
-              <!-- Imagem -->
-              <div class="aspect-square bg-slate-50 p-4 flex items-center justify-center relative">
-                @if (imagenProducto(p)) {
-                  <img [src]="imagenProducto(p)" class="max-h-full max-w-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform" [alt]="p.nomePeca" />
-                } @else {
-                  <i class="fa-solid fa-camera text-slate-200 text-5xl"></i>
-                }
-                <!-- Tag do Código -->
-                <span class="absolute top-3 left-3 bg-brand-navy-800 text-white text-[10px] font-bold px-2 py-1 rounded shadow-sm">
-                  {{ p.codigoInterno }}
-                </span>
-              </div>
+        @if (productosOrdenados().length > 1) {
+          <div class="flex items-center gap-2">
+            <label for="orden-select" class="text-xs font-semibold text-slate-500 hidden sm:inline">Ordenar:</label>
+            <select
+              id="orden-select"
+              [value]="ordenacao()"
+              (change)="cambiarOrdenacao($any($event.target).value)"
+              class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 outline-none focus:border-brand-amber cursor-pointer"
+            >
+              <option value="relevancia">Relevancia</option>
+              <option value="menor-preco">Menor precio</option>
+              <option value="maior-preco">Mayor precio</option>
+              <option value="nome">Nombre (A-Z)</option>
+            </select>
+          </div>
+        }
+      </div>
 
-              <!-- Detalhes -->
-              <div class="p-4 flex flex-col flex-1 border-t border-slate-100">
-                <span class="text-[11px] font-bold text-brand-amber-dark uppercase tracking-wider mb-1">{{ p.marcaPrincipal || 'Genérico' }}</span>
-                <h4 class="text-sm font-bold text-slate-800 leading-snug mb-3 flex-1">{{ p.nomePeca }}</h4>
-                
-                <div class="flex items-end justify-between mt-auto">
-                  <div class="flex flex-col">
-                    <span class="text-[10px] text-slate-400 font-medium uppercase mb-0.5">Precio Unitario</span>
-                    <span class="text-base sm:text-lg font-black text-brand-navy-900 leading-none">₲ {{ formatearPrecio(p.preco) }}</span>
-                  </div>
-                  
-                  <button type="button" (click)="carrito.agregar(p); onAgregadoAlCarrito(); $event.stopPropagation()" class="h-10 w-10 shrink-0 rounded-full bg-slate-100 text-brand-navy-700 flex items-center justify-center hover:bg-brand-whatsapp hover:text-white transition-colors active:scale-95">
-                    <i class="fa-solid fa-cart-plus"></i>
-                  </button>
+      <!-- SKELETON LOADING -->
+      @if (cargando()) {
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-5">
+          @for (s of skeletons; track s) {
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden animate-pulse">
+              <div class="aspect-square bg-slate-200/70"></div>
+              <div class="p-4 space-y-2.5">
+                <div class="h-3 w-1/3 bg-slate-200 rounded"></div>
+                <div class="h-4 w-full bg-slate-200 rounded"></div>
+                <div class="h-4 w-2/3 bg-slate-200 rounded"></div>
+                <div class="flex justify-between items-center pt-2">
+                  <div class="h-5 w-1/2 bg-slate-200 rounded"></div>
+                  <div class="h-9 w-9 bg-slate-200 rounded-xl"></div>
                 </div>
               </div>
             </div>
           }
         </div>
       }
+
+      <!-- ESTADO DE ERRO -->
+      @if (error(); as errMsg) {
+        <div class="my-12 max-w-md mx-auto rounded-2xl bg-white border border-red-200 p-8 text-center shadow-sm animate-fade-in">
+          <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-red-50 text-red-500 text-2xl">
+            <i class="fa-solid fa-wifi"></i>
+          </div>
+          <h3 class="text-lg font-extrabold text-slate-800">Error de conexión</h3>
+          <p class="text-sm text-slate-500 mt-1 mb-5">{{ errMsg }}</p>
+          <button
+            type="button"
+            (click)="reintentarBusca()"
+            class="rounded-xl bg-brand-navy-900 px-6 py-3 text-sm font-bold text-brand-amber hover:bg-brand-navy-800 transition cursor-pointer"
+          >
+            <i class="fa-solid fa-rotate-right mr-1.5"></i> Reintentar
+          </button>
+        </div>
+      }
+
+      <!-- SEM RESULTADOS -->
+      @if (mostrarSinResultados()) {
+        <div class="py-16 text-center animate-fade-in bg-white rounded-2xl border border-slate-200 shadow-xs">
+          <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-100 text-slate-400 text-3xl">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </div>
+          <h3 class="text-lg font-extrabold text-slate-700">Ningún repuesto encontrado</h3>
+          <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">
+            Pruebe buscando por código interno, código OEM equivalente, marca o modelo del vehículo.
+          </p>
+          <button
+            type="button"
+            (click)="limpiarFiltros()"
+            class="mt-5 rounded-xl bg-brand-navy-900 px-5 py-2.5 text-sm font-bold text-brand-amber hover:bg-brand-navy-800 transition cursor-pointer"
+          >
+            Ver todas las categorías
+          </button>
+        </div>
+      }
+
+      <!-- GRID DE PRODUTOS -->
+      @if (!cargando() && productosOrdenados().length > 0) {
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3.5 sm:gap-5 animate-fade-in">
+          @for (p of productosOrdenados(); track p.id) {
+            <article
+              class="bg-white rounded-2xl shadow-xs border border-slate-200 overflow-hidden hover:shadow-lg hover:border-brand-amber transition-all flex flex-col cursor-pointer group"
+              (click)="abrirDetalle(p)"
+            >
+              <!-- Imagem -->
+              <div class="aspect-square bg-slate-50/80 p-4 flex items-center justify-center relative overflow-hidden">
+                @if (imagenProducto(p); as imgUrl) {
+                  <img
+                    [src]="imgUrl"
+                    (error)="marcarErroImagem(p.id)"
+                    loading="lazy"
+                    class="max-h-full max-w-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300"
+                    [alt]="p.nomePeca"
+                  />
+                } @else {
+                  <div class="flex flex-col items-center justify-center text-slate-300">
+                    <i class="fa-solid fa-bolt text-4xl mb-1 opacity-60"></i>
+                    <span class="text-[10px] font-bold uppercase tracking-wider">Sin imagen</span>
+                  </div>
+                }
+
+                <!-- Tag do Código Interno -->
+                <span class="absolute top-2.5 left-2.5 bg-brand-navy-900 text-brand-amber text-[10px] font-mono font-bold px-2 py-1 rounded-md shadow-sm">
+                  {{ p.codigoInterno }}
+                </span>
+
+                <!-- Indicador de múltiplas fotos -->
+                @if (p.galeria && p.galeria.length > 1) {
+                  <span class="absolute bottom-2 right-2 bg-slate-900/70 text-white text-[10px] font-bold px-2 py-0.5 rounded-full backdrop-blur-xs">
+                    <i class="fa-regular fa-images mr-0.5"></i> {{ p.galeria.length }}
+                  </span>
+                }
+              </div>
+
+              <!-- Detalhes -->
+              <div class="p-3.5 sm:p-4 flex flex-col flex-1 border-t border-slate-100">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="text-[11px] font-extrabold text-brand-amber-dark uppercase tracking-wider truncate">
+                    {{ p.marcaPrincipal || 'Genérico' }}
+                  </span>
+                  @if (p.quantidadeEstoque > 0) {
+                    <span class="h-2 w-2 rounded-full bg-emerald-500 shrink-0" title="Disponible en stock"></span>
+                  }
+                </div>
+
+                <h3 class="text-xs sm:text-sm font-bold text-slate-800 leading-snug mb-3 flex-1 line-clamp-2 group-hover:text-brand-navy-800">
+                  {{ p.nomePeca }}
+                </h3>
+
+                <div class="flex items-end justify-between gap-2 mt-auto pt-2.5 border-t border-slate-100">
+                  <div class="flex flex-col min-w-0">
+                    <span class="text-[10px] text-slate-400 font-semibold uppercase mb-0.5">Precio</span>
+                    <span class="text-sm sm:text-base font-black text-brand-navy-900 leading-none truncate">
+                      ₲ {{ formatearPrecio(p.preco) }}
+                    </span>
+                  </div>
+
+                  <button
+                    type="button"
+                    (click)="carrito.agregar(p); onAgregadoAlCarrito(); $event.stopPropagation()"
+                    title="Añadir a la lista de pedido"
+                    class="h-10 w-10 shrink-0 rounded-xl bg-brand-navy-900 text-brand-amber flex items-center justify-center hover:bg-brand-whatsapp hover:text-white transition-colors active:scale-95 cursor-pointer shadow-xs"
+                  >
+                    <i class="fa-solid fa-cart-plus"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+      }
+    }
   </div>
-</main> 
+</main>
+
 <!-- FOOTER DA LOJA -->
-<footer class="bg-brand-navy-900 border-t border-brand-amber/20 pt-12 pb-24 sm:pb-12 mt-12">
+<footer class="bg-brand-navy-950 border-t-2 border-brand-amber/40 pt-12 pb-20 sm:pb-12">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
-    
     <!-- 1. Sobre a Loja -->
     <div>
-      <img src="logo1.jpg-removebg-preview.png" alt="Sulbrasil" class="h-12 w-auto mb-4 opacity-90" />
+      <img src="logo1.jpg-removebg-preview.png" alt="SulBrasil" class="h-12 w-auto mb-4" />
       <p class="text-slate-400 text-sm leading-relaxed">
-        Especialistas en repuestos eléctricos automotivos. Venta mayorista y minorista con el mejor precio y calidad del mercado.
+        Especialistas en repuestos eléctricos automotivos. Venta mayorista y minorista con el mejor precio, calidad y respaldo técnico del mercado.
       </p>
     </div>
 
     <!-- 2. Endereço e Localização -->
     <div>
-      <h3 class="text-white font-bold text-lg mb-4 flex items-center gap-2">
+      <h3 class="text-white font-bold text-base mb-4 flex items-center gap-2">
         <i class="fa-solid fa-location-dot text-brand-amber"></i> Nuestra Ubicación
       </h3>
-      <p class="text-slate-300 text-sm mb-1">
+      <p class="text-slate-300 text-sm mb-1 font-semibold">
         Ciudad del Este, Alto Paraná, Paraguay
       </p>
-      <p class="text-slate-400 text-xs mb-3">
-        (Che la reina, KM4, calle Rosario)
+      <p class="text-slate-400 text-xs mb-4">
+        Che la Reina, KM 4, Calle Rosario
       </p>
-      <a href="https://maps.google.com/?q=Sulbrasil+Repuestos" target="_blank" class="inline-block px-4 py-2 bg-white/10 rounded-lg text-brand-amber text-sm font-bold hover:bg-white/20 transition-colors">
-        Ver en Google Maps <i class="fa-solid fa-arrow-right ml-1"></i>
+      <a
+        href="https://maps.google.com/?q=Sulbrasil+Repuestos"
+        target="_blank"
+        rel="noopener"
+        class="inline-flex items-center gap-2 px-4 py-2.5 bg-white/10 border border-white/10 rounded-xl text-brand-amber text-xs font-bold hover:bg-brand-amber hover:text-brand-navy-950 transition-colors"
+      >
+        <i class="fa-solid fa-map-location-dot"></i> Ver en Google Maps
       </a>
     </div>
 
     <!-- 3. Contatos dos Vendedores -->
     <div>
-      <h3 class="text-white font-bold text-lg mb-4 flex items-center gap-2">
+      <h3 class="text-white font-bold text-base mb-4 flex items-center gap-2">
         <i class="fa-brands fa-whatsapp text-brand-whatsapp"></i> Ventas por WhatsApp
       </h3>
-      <ul class="space-y-3">
-        
-        <!-- VENDEDOR 1 -->
+      <ul class="space-y-2.5">
         <li>
-          <a href="https://wa.me/595983798964" target="_blank" class="flex items-center gap-3 text-slate-300 hover:text-white transition-colors group p-2 -ml-2 rounded-lg hover:bg-white/5">
-            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 group-hover:bg-brand-whatsapp transition-colors">
-              <i class="fa-solid fa-headset text-lg"></i>
+          <a
+            href="https://wa.me/595983798964"
+            target="_blank"
+            rel="noopener"
+            class="flex items-center gap-3 text-slate-300 hover:text-white transition-colors group p-2.5 -ml-2 rounded-xl hover:bg-white/5"
+          >
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 group-hover:bg-brand-whatsapp text-white transition-colors">
+              <i class="fa-solid fa-headset text-base"></i>
             </span>
             <div>
               <p class="text-sm font-bold">Atención Principal</p>
@@ -207,15 +530,18 @@
             </div>
           </a>
         </li>
-
-        <!-- VENDEDOR 2 -->
         <li>
-          <a href="https://wa.me/595984309942" target="_blank" class="flex items-center gap-3 text-slate-300 hover:text-white transition-colors group p-2 -ml-2 rounded-lg hover:bg-white/5">
-            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 group-hover:bg-brand-whatsapp transition-colors">
-              <i class="fa-solid fa-user text-lg"></i>
+          <a
+            href="https://wa.me/595984309942"
+            target="_blank"
+            rel="noopener"
+            class="flex items-center gap-3 text-slate-300 hover:text-white transition-colors group p-2.5 -ml-2 rounded-xl hover:bg-white/5"
+          >
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 group-hover:bg-brand-whatsapp text-white transition-colors">
+              <i class="fa-solid fa-user text-base"></i>
             </span>
             <div>
-              <p class="text-sm font-bold">Ventas </p>
+              <p class="text-sm font-bold">Ventas</p>
               <p class="text-xs font-mono text-slate-400">+595 984 309942</p>
             </div>
           </a>
@@ -223,52 +549,97 @@
       </ul>
     </div>
   </div>
-  
-  <!-- Direitos Autorais -->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 mt-12 pt-6 border-t border-white/10 text-center">
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 mt-10 pt-6 border-t border-white/10 text-center">
     <p class="text-slate-500 text-xs">© 2026 SulBrasil Repuestos Eléctricos. Todos los derechos reservados.</p>
   </div>
 </footer>
 
-<!-- LISTA DE PEDIDOS (CARRINHO) COMPLETAMENTE REDESENHADO -->
+<!-- TOAST DE CONFIRMAÇÃO -->
+@if (mensajeExito(); as msg) {
+  <div class="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 rounded-xl bg-brand-navy-900 border border-brand-amber/40 px-4 py-3 text-sm font-bold text-white shadow-2xl animate-fade-in">
+    <span class="flex h-6 w-6 items-center justify-center rounded-full bg-brand-whatsapp text-white text-xs">
+      <i class="fa-solid fa-check"></i>
+    </span>
+    <span>{{ msg }}</span>
+  </div>
+}
+
+<!-- DRAWER DA LISTA DE PEDIDOS (CARRINHO) -->
 @if (carritoAbierto()) {
-  <div class="fixed inset-0 z-50 flex items-end sm:items-stretch sm:justify-end bg-slate-900/60 backdrop-blur-sm" (click)="cerrarCarrito()">
-    <aside class="flex w-full max-w-md flex-col bg-slate-50 sm:h-full shadow-2xl" (click)="$event.stopPropagation()">
-      <div class="flex items-center justify-between border-b border-slate-200 px-6 py-5 bg-white shadow-sm z-10">
-        <h2 class="text-xl font-extrabold text-brand-navy-900"><i class="fa-solid fa-clipboard-list mr-2 text-brand-amber-dark"></i> Su Lista de Pedido</h2>
-        <button type="button" (click)="cerrarCarrito()" class="h-10 w-10 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-slate-800 transition"><i class="fa-solid fa-xmark text-lg"></i></button>
+  <div class="fixed inset-0 z-50 flex items-end sm:items-stretch sm:justify-end bg-brand-navy-950/60 backdrop-blur-xs" (click)="cerrarCarrito()">
+    <aside class="flex w-full max-w-md flex-col bg-slate-50 max-h-[90dvh] sm:max-h-full sm:h-full rounded-t-3xl sm:rounded-none shadow-2xl" (click)="$event.stopPropagation()">
+      <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4 bg-brand-navy-900 text-white rounded-t-3xl sm:rounded-none">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-clipboard-list text-brand-amber text-xl"></i>
+          <div>
+            <h2 class="text-base font-extrabold leading-tight">Su Lista de Pedido</h2>
+            <p class="text-[11px] text-slate-300">{{ carrito.cantidadItems() }} artículo(s)</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          (click)="cerrarCarrito()"
+          class="h-9 w-9 rounded-full bg-white/10 text-white hover:bg-white/20 transition cursor-pointer"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
       </div>
-      
-      <div class="flex-1 overflow-y-auto px-4 py-6">
+
+      <div class="flex-1 overflow-y-auto px-4 py-5">
         @if (carrito.itemsCarrito().length === 0) {
-          <div class="py-20 text-center">
-            <i class="fa-solid fa-box-open text-6xl text-slate-200 mb-4"></i>
-            <p class="text-lg font-bold text-slate-400">Su lista está vacía.</p>
+          <div class="py-16 text-center">
+            <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-200/70 text-slate-400 text-3xl">
+              <i class="fa-solid fa-box-open"></i>
+            </div>
+            <p class="text-base font-bold text-slate-500">Su lista está vacía</p>
+            <p class="text-xs text-slate-400 mt-1">Agregue repuestos para solicitar presupuesto por WhatsApp.</p>
           </div>
         } @else {
-          <ul class="space-y-4">
+          <ul class="space-y-3">
             @for (item of carrito.itemsCarrito(); track item.produto.id) {
-              <li class="relative rounded-2xl border border-slate-200 bg-white p-4 shadow-sm flex gap-4 items-center group">
-                <div class="h-20 w-20 shrink-0 rounded-xl bg-slate-50 border border-slate-100 p-2 flex items-center justify-center">
+              <li class="relative rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xs flex gap-3.5 items-center">
+                <div class="h-18 w-18 shrink-0 rounded-xl bg-slate-50 border border-slate-100 p-1.5 flex items-center justify-center">
                   @if (imagenProducto(item.produto); as img) {
                     <img [src]="img" class="max-h-full max-w-full object-contain mix-blend-multiply" />
                   } @else {
-                    <i class="fa-solid fa-camera text-slate-300 text-2xl"></i>
+                    <i class="fa-solid fa-bolt text-slate-300 text-2xl"></i>
                   }
                 </div>
-                <div class="flex-1">
-                  <p class="font-mono text-[10px] font-bold text-slate-400 mb-0.5">CÓD: {{ item.produto.codigoInterno }}</p>
-                  <h4 class="text-sm font-bold text-slate-800 leading-tight mb-2 pr-6">{{ item.produto.nomePeca }}</h4>
-                  <div class="flex items-center justify-between">
-                    <div class="flex items-center gap-2 rounded-lg bg-slate-100 px-1 py-1">
-                      <button (click)="carrito.actualizarCantidad(item.produto.id, item.cantidad - 1)" class="h-7 w-7 rounded bg-white text-slate-500 shadow-sm hover:text-brand-red"><i class="fa-solid fa-minus text-xs"></i></button>
-                      <span class="w-6 text-center text-sm font-bold">{{ item.cantidad }}</span>
-                      <button (click)="carrito.actualizarCantidad(item.produto.id, item.cantidad + 1)" class="h-7 w-7 rounded bg-white text-slate-500 shadow-sm hover:text-green-600"><i class="fa-solid fa-plus text-xs"></i></button>
+                <div class="flex-1 min-w-0">
+                  <p class="font-mono text-[10px] font-bold text-brand-navy-700">CÓD: {{ item.produto.codigoInterno }}</p>
+                  <h4 class="text-xs sm:text-sm font-bold text-slate-800 leading-tight mb-1.5 pr-7 line-clamp-2">{{ item.produto.nomePeca }}</h4>
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-1.5 rounded-lg bg-slate-100 p-1">
+                      <button
+                        type="button"
+                        (click)="carrito.actualizarCantidad(item.produto.id, item.cantidad - 1)"
+                        class="h-7 w-7 rounded-md bg-white text-slate-600 shadow-xs hover:text-brand-red cursor-pointer"
+                      >
+                        <i class="fa-solid fa-minus text-[10px]"></i>
+                      </button>
+                      <span class="w-6 text-center text-xs font-extrabold">{{ item.cantidad }}</span>
+                      <button
+                        type="button"
+                        (click)="carrito.actualizarCantidad(item.produto.id, item.cantidad + 1)"
+                        class="h-7 w-7 rounded-md bg-white text-slate-600 shadow-xs hover:text-emerald-600 cursor-pointer"
+                      >
+                        <i class="fa-solid fa-plus text-[10px]"></i>
+                      </button>
                     </div>
+                    <span class="text-xs font-black text-brand-navy-900">
+                      ₲ {{ formatearPrecio(item.produto.preco * item.cantidad) }}
+                    </span>
                   </div>
                 </div>
-                <!-- Botão Deletar Invisível que aparece no hover (no PC) -->
-                <button (click)="carrito.remover(item.produto.id)" class="absolute top-4 right-4 text-slate-300 hover:text-brand-red transition p-1"><i class="fa-solid fa-trash"></i></button>
+                <button
+                  type="button"
+                  (click)="carrito.remover(item.produto.id)"
+                  title="Eliminar de la lista"
+                  class="absolute top-3 right-3 text-slate-300 hover:text-brand-red transition p-1 cursor-pointer"
+                >
+                  <i class="fa-solid fa-trash text-xs"></i>
+                </button>
               </li>
             }
           </ul>
@@ -276,16 +647,35 @@
       </div>
 
       @if (carrito.itemsCarrito().length > 0) {
-        <div class="border-t border-slate-200 bg-white p-6 pb-8 shadow-[0_-4px_15px_rgba(0,0,0,0.05)]">
-          <p class="text-center text-xs text-slate-500 mb-4"><i class="fa-solid fa-info-circle text-brand-amber-dark"></i> Envíe su lista por WhatsApp para recibir los precios y disponibilidad al instante.</p>
-          <button type="button" (click)="enviarWhatsApp()" class="flex w-full items-center justify-center gap-3 rounded-xl bg-brand-whatsapp py-4 text-lg font-bold text-white shadow-lg shadow-green-500/30 transition-transform active:scale-95 hover:bg-brand-whatsapp-dark">
-            <i class="fa-brands fa-whatsapp text-2xl"></i> Enviar por WhatsApp
+        <div class="border-t border-slate-200 bg-white p-5 pb-6 shadow-[0_-4px_15px_rgba(0,0,0,0.05)]">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase text-slate-500">Total Estimado</span>
+            <span class="text-lg font-black text-brand-navy-900">₲ {{ formatearPrecio(carrito.totalPrecio()) }}</span>
+          </div>
+          <p class="text-center text-[11px] text-slate-500 mb-3.5">
+            <i class="fa-solid fa-circle-info text-brand-amber-dark mr-1"></i>
+            Envíe su lista por WhatsApp para confirmar disponibilidad y precio mayorista.
+          </p>
+          <button
+            type="button"
+            (click)="enviarWhatsApp()"
+            class="flex w-full items-center justify-center gap-2.5 rounded-xl bg-brand-whatsapp py-3.5 text-base font-extrabold text-white shadow-lg shadow-emerald-500/25 transition-transform active:scale-95 hover:bg-brand-whatsapp-dark cursor-pointer"
+          >
+            <i class="fa-brands fa-whatsapp text-xl"></i> Enviar por WhatsApp
+          </button>
+          <button
+            type="button"
+            (click)="carrito.vaciar()"
+            class="mt-2.5 w-full py-2 text-xs font-bold text-slate-400 hover:text-red-500 transition cursor-pointer"
+          >
+            Vaciar lista
           </button>
         </div>
       }
     </aside>
   </div>
 }
+
 <!-- MODAL DE DETALHES DO PRODUTO -->
 @if (produtoSeleccionado(); as prod) {
   <app-producto-detalle

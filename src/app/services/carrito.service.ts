@@ -1,9 +1,11 @@
 import { Injectable, computed, signal } from '@angular/core';
 import { ItemCarrito, Produto } from '../models/produto.model';
 
+const STORAGE_KEY = 'sulbrasil_carrito_v1';
+
 @Injectable({ providedIn: 'root' })
 export class CarritoService {
-  private readonly items = signal<ItemCarrito[]>([]);
+  private readonly items = signal<ItemCarrito[]>(this.cargarDesdeStorage());
 
   readonly itemsCarrito = this.items.asReadonly();
 
@@ -15,9 +17,29 @@ export class CarritoService {
     this.items().reduce((total, item) => total + item.produto.preco * item.cantidad, 0),
   );
 
+  private cargarDesdeStorage(): ItemCarrito[] {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  private guardarEnStorage(lista: ItemCarrito[]): void {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
+    } catch {
+      // Ignora erro de quota ou modo privado
+    }
+  }
+
   agregar(produto: Produto, cantidad = 1): void {
     this.items.update((lista) => {
       const indice = lista.findIndex((item) => item.produto.id === produto.id);
+      let resultado: ItemCarrito[];
 
       if (indice >= 0) {
         const actualizada = [...lista];
@@ -25,15 +47,22 @@ export class CarritoService {
           ...actualizada[indice],
           cantidad: actualizada[indice].cantidad + cantidad,
         };
-        return actualizada;
+        resultado = actualizada;
+      } else {
+        resultado = [...lista, { produto, cantidad }];
       }
 
-      return [...lista, { produto, cantidad }];
+      this.guardarEnStorage(resultado);
+      return resultado;
     });
   }
 
   remover(produtoId: number): void {
-    this.items.update((lista) => lista.filter((item) => item.produto.id !== produtoId));
+    this.items.update((lista) => {
+      const resultado = lista.filter((item) => item.produto.id !== produtoId);
+      this.guardarEnStorage(resultado);
+      return resultado;
+    });
   }
 
   actualizarCantidad(produtoId: number, cantidad: number): void {
@@ -42,15 +71,18 @@ export class CarritoService {
       return;
     }
 
-    this.items.update((lista) =>
-      lista.map((item) =>
+    this.items.update((lista) => {
+      const resultado = lista.map((item) =>
         item.produto.id === produtoId ? { ...item, cantidad } : item,
-      ),
-    );
+      );
+      this.guardarEnStorage(resultado);
+      return resultado;
+    });
   }
 
   vaciar(): void {
     this.items.set([]);
+    this.guardarEnStorage([]);
   }
 
   enviarPedidoWhatsApp(numero: string): void {

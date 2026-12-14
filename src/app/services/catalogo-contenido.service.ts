@@ -58,15 +58,24 @@ export class CatalogoContenidoService {
     return this.contenido().productos[clave] ?? this.contenido().productos[codigoInterno];
   }
 
-enriquecer(produto: Produto): Produto {
+  enriquecer(produto: Produto): Produto {
     const extra = this.obtenerProducto(produto.codigoInterno);
-    
-    // Prioriza o Banco de Dados (MySQL). Se estiver vazio, puxa do JSON antigo!
+    const galeriaFinal =
+      produto.galeria && produto.galeria.length > 0
+        ? produto.galeria
+        : (extra?.imagenes && extra.imagenes.length > 0 ? extra.imagenes : []);
+
+    const imagemPrincipal =
+      produto.urlImagen ||
+      (galeriaFinal.length > 0 ? galeriaFinal[0] : null) ||
+      extra?.imagen ||
+      undefined;
+
     return {
       ...produto,
       descripcion: produto.descripcion || extra?.descripcion,
-      urlImagen: produto.urlImagen || extra?.imagen,
-      galeria: (produto.galeria && produto.galeria.length > 0) ? produto.galeria : (extra?.imagenes ?? []),
+      urlImagen: imagemPrincipal,
+      galeria: galeriaFinal,
     };
   }
   

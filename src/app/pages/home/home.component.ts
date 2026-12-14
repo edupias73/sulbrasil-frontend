@@ -1,7 +1,6 @@
 import { Component, OnDestroy, OnInit, effect, inject, signal, computed } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
 import { debounceTime, distinctUntilChanged } from 'rxjs';
 import { SECCIONES_CATALOGO, obtenerSeccion } from '../../config/secciones.config';
 import { environment } from '../../../environments/environment';
@@ -9,13 +8,14 @@ import { Produto } from '../../models/produto.model';
 import { CarritoService } from '../../services/carrito.service';
 import { CatalogoContenidoService } from '../../services/catalogo-contenido.service';
 import { ProdutoService } from '../../services/produto.service';
-import { MenuSeccionesComponent } from '../../components/menu-secciones/menu-secciones.component';
 import { ProductoDetalleComponent } from '../producto-detalle/producto-detalle.component';
+
+type Ordenacao = 'relevancia' | 'menor-preco' | 'maior-preco' | 'nome';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [ReactiveFormsModule, RouterLink, ProductoDetalleComponent, MenuSeccionesComponent],
+  imports: [ReactiveFormsModule, ProductoDetalleComponent],
   templateUrl: './home.component.html',
 })
 export class HomeComponent implements OnInit, OnDestroy {
@@ -33,61 +33,68 @@ export class HomeComponent implements OnInit, OnDestroy {
   readonly error = signal<string | null>(null);
   readonly produtoSeleccionado = signal<Produto | null>(null);
   readonly carritoAbierto = signal(false);
-  readonly menuAbierto = signal(false);
   readonly mensajeExito = signal<string | null>(null);
   readonly seccionActiva = signal<string | null>(null);
+  readonly ordenacao = signal<Ordenacao>('relevancia');
+  readonly imagensComErro = signal<Record<number, boolean>>({});
 
   readonly banners = computed(() => this.contenidoService.obtenerBanners());
   readonly slideActivo = signal(0);
-  private carouselInterval: any;
+  readonly carouselPausado = signal(false);
+  private carouselInterval: ReturnType<typeof setInterval> | null = null;
+  private toastTimeout: ReturnType<typeof setTimeout> | null = null;
+
+  readonly productosOrdenados = computed(() => {
+    const lista = [...this.productos()];
+    const ord = this.ordenacao();
+    if (ord === 'menor-preco') return lista.sort((a, b) => (a.preco ?? 0) - (b.preco ?? 0));
+    if (ord === 'maior-preco') return lista.sort((a, b) => (b.preco ?? 0) - (a.preco ?? 0));
+    if (ord === 'nome') return lista.sort((a, b) => a.nomePeca.localeCompare(b.nomePeca, 'es'));
+    return lista;
+  });
+
+  readonly skeletons = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
   constructor() {
-    // Trava o fundo da tela se um menu ou produto estiver aberto
     effect(() => {
-      const bloquear = this.menuAbierto() || this.carritoAbierto() || this.produtoSeleccionado() !== null;
+      const bloquear = this.carritoAbierto() || this.produtoSeleccionado() !== null;
       document.body.style.overflow = bloquear ? 'hidden' : '';
     });
 
-    // Escuta o que o usuário digita na barra de pesquisa sem quebrar o Angular
-    this.busqueda.valueChanges.pipe(
-      debounceTime(300),
-      distinctUntilChanged(),
-      takeUntilDestroyed()
-    ).subscribe(termo => {
-      this.executarBusca(termo, this.seccionActiva());
-    });
+    this.busqueda.valueChanges
+      .pipe(debounceTime(300), distinctUntilChanged(), takeUntilDestroyed())
+      .subscribe((termo) => {
+        this.executarBusca(termo, this.seccionActiva());
+      });
   }
 
   ngOnInit(): void {
     void this.contenidoService.cargar();
 
-    // Timer do Carrossel (Gira os banners a cada 5 segundos)
     this.carouselInterval = setInterval(() => {
       const total = this.banners().length;
-      if (total > 1) {
-        this.slideActivo.update(v => (v + 1) % total);
+      if (total > 1 && !this.carouselPausado()) {
+        this.slideActivo.update((v) => (v + 1) % total);
       }
-    }, 5000);
+    }, 5500);
   }
 
   ngOnDestroy(): void {
     document.body.style.overflow = '';
     if (this.carouselInterval) clearInterval(this.carouselInterval);
+    if (this.toastTimeout) clearTimeout(this.toastTimeout);
   }
 
-  // ==========================================
-  // O NOVO MOTOR DE BUSCA (À prova de falhas)
-  // ==========================================
   executarBusca(termo: string, categoria: string | null): void {
     const t = termo.trim();
-    
+
     if (t.length < 2 && !categoria) {
       this.productos.set([]);
       this.cargando.set(false);
+      this.error.set(null);
       return;
     }
 
-    // O truque de mestre: setTimeout(..., 0) tira a ação do ciclo principal, evitando o erro NG0100!
     setTimeout(() => {
       this.cargando.set(true);
       this.error.set(null);
@@ -95,68 +102,115 @@ export class HomeComponent implements OnInit, OnDestroy {
       this.produtoService.buscar(t, categoria).subscribe({
         next: (lista) => {
           this.productos.set(lista);
+          this.imagensComErro.set({});
           this.cargando.set(false);
         },
         error: () => {
-          this.error.set('No se pudo conectar con el catálogo.');
+          this.error.set('No se pudo conectar con el catálogo. Intente nuevamente.');
           this.productos.set([]);
           this.cargando.set(false);
-        }
+        },
       });
     }, 0);
   }
 
-  seleccionarSeccion(id: string | null): void {
-    this.seccionActiva.set(id);
-    this.cerrarMenu(); // Fecha o menu lateral do celular ao clicar
-    this.executarBusca(this.busqueda.value, id);
+  reintentarBusca(): void {
+    this.executarBusca(this.busqueda.value, this.seccionActiva());
   }
 
-  // ==========================================
-  // FUNÇÕES DE TELA
-  // ==========================================
-  mudarSlide(index: number) { this.slideActivo.set(index); }
-  seccionActual() { return obtenerSeccion(this.seccionActiva()); }
-  imagenSeccionActiva() { const id = this.seccionActiva(); return id ? this.contenidoService.imagenSeccion(id) : null; }
-  descripcionSeccionActiva() { const id = this.seccionActiva(); return id ? this.contenidoService.descripcionSeccion(id) : null; }
-  abrirMenu() { this.menuAbierto.set(true); }
-  cerrarMenu() { this.menuAbierto.set(false); }
-  abrirDetalle(p: Produto) { this.produtoSeleccionado.set(p); }
-  cerrarDetalle() { this.produtoSeleccionado.set(null); }
-  
-  onAgregadoAlCarrito(): void { 
-    this.mensajeExito.set('¡Producto añadido a la lista!'); 
-    setTimeout(() => this.mensajeExito.set(null), 2500); 
+  seleccionarSeccion(id: string | null): void {
+    this.seccionActiva.set(id);
+    this.executarBusca(this.busqueda.value, id);
+    if (id) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }
-  
-  toggleCarrito() { this.carritoAbierto.update(v => !v); }
-  cerrarCarrito() { this.carritoAbierto.set(false); }
-  enviarWhatsApp() { this.carrito.enviarPedidoWhatsApp(this.whatsappNumero); }
-  formatearPrecio(v: number) { return this.carrito.formatearPrecio(v); }
-  imagenProducto(p: Produto) {
-    const url = p.urlImagen;
+
+  limpiarFiltros(): void {
+    this.seccionActiva.set(null);
+    this.busqueda.setValue('');
+    this.ordenacao.set('relevancia');
+    this.productos.set([]);
+    this.error.set(null);
+  }
+
+  cambiarOrdenacao(valor: string): void {
+    this.ordenacao.set(valor as Ordenacao);
+  }
+
+  mudarSlide(index: number): void {
+    this.slideActivo.set(index);
+  }
+
+  anteriorSlide(): void {
+    const total = this.banners().length;
+    if (total <= 1) return;
+    this.slideActivo.update((v) => (v - 1 + total) % total);
+  }
+
+  siguienteSlide(): void {
+    const total = this.banners().length;
+    if (total <= 1) return;
+    this.slideActivo.update((v) => (v + 1) % total);
+  }
+
+  seccionActual() {
+    return obtenerSeccion(this.seccionActiva());
+  }
+
+  abrirDetalle(p: Produto): void {
+    this.produtoSeleccionado.set(p);
+  }
+
+  cerrarDetalle(): void {
+    this.produtoSeleccionado.set(null);
+  }
+
+  onAgregadoAlCarrito(): void {
+    this.mensajeExito.set('¡Repuesto añadido a tu lista de pedido!');
+    if (this.toastTimeout) clearTimeout(this.toastTimeout);
+    this.toastTimeout = setTimeout(() => this.mensajeExito.set(null), 2600);
+  }
+
+  toggleCarrito(): void {
+    this.carritoAbierto.update((v) => !v);
+  }
+
+  cerrarCarrito(): void {
+    this.carritoAbierto.set(false);
+  }
+
+  enviarWhatsApp(): void {
+    this.carrito.enviarPedidoWhatsApp(this.whatsappNumero);
+  }
+
+  formatearPrecio(v: number): string {
+    return this.carrito.formatearPrecio(v);
+  }
+
+  marcarErroImagem(produtoId: number): void {
+    this.imagensComErro.update((map) => ({ ...map, [produtoId]: true }));
+  }
+
+  imagenProducto(p: Produto): string | null {
+    if (this.imagensComErro()[p.id]) return null;
+    const url = p.urlImagen || (p.galeria && p.galeria.length > 0 ? p.galeria[0] : null);
     if (!url) return null;
-    
-    // Se a URL já vier completa (http...), usa ela mesma
-    if (url.startsWith('http')) return url;
-    
-    // Pega a URL base do backend no environment e junta com o caminho da foto
+    return this.construirUrl(url);
+  }
+
+  mostrarEstadoVacio(): boolean {
+    return this.busqueda.value.trim().length < 2 && !this.seccionActiva();
+  }
+
+  mostrarSinResultados(): boolean {
+    return !this.cargando() && this.productos().length === 0 && !this.error() && !this.mostrarEstadoVacio();
+  }
+
+  construirUrl(url: string | undefined): string {
+    if (!url) return '';
+    if (url.startsWith('http') || url.startsWith('blob:') || url.startsWith('data:')) return url;
     const baseUrl = environment.apiUrl.replace('/api/produtos/buscar', '');
     return baseUrl + url;
   }
-  
-  mostrarEstadoVacio() { 
-    return this.busqueda.value.trim().length < 2 && !this.seccionActiva(); 
-  }
-  
-  
-  mostrarSinResultados() { 
-    return !this.cargando() && this.productos().length === 0 && !this.error() && !this.mostrarEstadoVacio(); 
-  }
-  
-construirUrl(url: string | undefined): string {
-    if (!url) return '';
-    if (url.startsWith('http') || url.startsWith('blob:')) return url;
-    return 'https://sulbrasil-backend-production.up.railway.app' + url;
-  }
-} //
+}

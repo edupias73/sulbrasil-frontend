@@ -1,190 +1,550 @@
-<div class="min-h-[100dvh] bg-slate-50">
+<div class="min-h-[100dvh] bg-slate-100">
   @if (!autenticado()) {
-    <div class="flex min-h-[100dvh] flex-col items-center justify-center px-4 py-8 bg-gradient-to-br from-brand-navy-900 to-blue-900">
-      <div class="w-full max-w-sm rounded-2xl bg-white p-8 shadow-2xl">
+    <div class="flex min-h-[100dvh] flex-col items-center justify-center px-4 py-8 bg-electric-hero">
+      <div class="w-full max-w-sm rounded-2xl bg-white p-8 shadow-2xl border border-white/20">
         <div class="text-center mb-6">
-          <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-slate-100 text-brand-navy-900 mb-4 shadow-inner">
-            <i class="fa-solid fa-lock text-2xl"></i>
-          </div>
-          <h1 class="text-2xl font-extrabold text-slate-800">Panel Admin</h1>
+          <img src="logo1.jpg-removebg-preview.png" alt="SulBrasil" class="h-12 mx-auto mb-4 drop-shadow-sm" />
+          <h1 class="text-2xl font-extrabold text-brand-navy-900">Panel Administrativo</h1>
+          <p class="text-xs text-slate-500 mt-1">Gestión de catálogo, fotos y banners</p>
         </div>
+
         <label class="block mb-6">
           <span class="text-xs font-bold uppercase tracking-wider text-slate-500">PIN de Seguridad</span>
-          <input type="password" inputmode="numeric" maxlength="8" [formControl]="pinInput" (keydown.enter)="ingresar()" placeholder=" " class="mt-2 w-full rounded-xl border-2 border-slate-200 bg-slate-50 px-4 py-4 text-center text-3xl tracking-[0.5em] focus:border-brand-amber focus:bg-white outline-none transition-colors" />
+          <input
+            type="password"
+            inputmode="numeric"
+            maxlength="8"
+            [formControl]="pinInput"
+            (keydown.enter)="ingresar()"
+            placeholder="••••"
+            class="mt-2 w-full rounded-xl border-2 border-slate-200 bg-slate-50 px-4 py-4 text-center text-3xl tracking-[0.5em] focus:border-brand-amber focus:bg-white outline-none transition-colors"
+          />
         </label>
+
         @if (mensaje(); as m) {
-          <p class="mb-6 rounded-lg px-4 py-3 text-center text-sm font-bold shadow-sm" [class]="m.tipo === 'ok' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'">{{ m.texto }}</p>
+          <p
+            class="mb-6 rounded-xl px-4 py-3 text-center text-sm font-bold shadow-sm"
+            [class]="m.tipo === 'ok' ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-red-50 text-red-700 border border-red-200'"
+          >
+            {{ m.texto }}
+          </p>
         }
-        <button type="button" (click)="ingresar()" class="w-full rounded-xl bg-brand-navy-800 py-4 text-lg font-bold text-white shadow-lg hover:bg-brand-navy-900 transition mb-4">Ingresar</button>
-        <a routerLink="/" class="flex w-full items-center justify-center rounded-xl border-2 border-slate-200 bg-white py-4 text-sm font-bold text-slate-600 hover:bg-slate-50 transition"><i class="fa-solid fa-arrow-left mr-2"></i> Volver</a>
+
+        <button
+          type="button"
+          (click)="ingresar()"
+          class="w-full rounded-xl bg-brand-navy-900 py-4 text-base font-bold text-brand-amber shadow-lg hover:bg-brand-navy-800 transition mb-3 cursor-pointer"
+        >
+          <i class="fa-solid fa-bolt mr-2"></i> Ingresar al Panel
+        </button>
+        <a
+          routerLink="/"
+          class="flex w-full items-center justify-center rounded-xl border-2 border-slate-200 bg-white py-3.5 text-sm font-bold text-slate-600 hover:bg-slate-50 transition"
+        >
+          <i class="fa-solid fa-arrow-left mr-2"></i> Volver al Catálogo
+        </a>
       </div>
     </div>
   } @else {
-    <header class="safe-top sticky top-0 z-40 bg-brand-navy-900 shadow-md">
-      <div class="safe-x mx-auto flex max-w-5xl items-center justify-between px-4 py-4 text-white">
+    <header class="safe-top sticky top-0 z-40 bg-brand-navy-900 shadow-lg border-b border-brand-amber/20">
+      <div class="safe-x mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 text-white">
         <div class="flex items-center gap-3">
-          <i class="fa-solid fa-shield-halved text-brand-amber text-2xl"></i>
-          <div><h1 class="text-lg font-bold leading-tight">Admin Sulbrasil</h1></div>
+          <a routerLink="/" class="shrink-0">
+            <img src="logo1.jpg-removebg-preview.png" alt="SulBrasil" class="h-9 w-auto" />
+          </a>
+          <div class="border-l border-white/15 pl-3">
+            <h1 class="text-sm sm:text-base font-extrabold leading-tight text-white">Panel Admin</h1>
+            <p class="text-[11px] text-brand-amber font-semibold">SulBrasil Repuestos</p>
+          </div>
         </div>
-        <button type="button" (click)="salir()" class="rounded-lg bg-white/10 px-4 py-2 text-sm font-bold hover:bg-white/20 transition">Salir</button>
+
+        <div class="flex items-center gap-2">
+          <a
+            routerLink="/"
+            class="rounded-lg bg-white/10 px-3 py-2 text-xs sm:text-sm font-semibold text-slate-200 hover:bg-white/20 transition"
+          >
+            <i class="fa-solid fa-store mr-1"></i> <span class="hidden sm:inline">Ver Tienda</span>
+          </a>
+          <button
+            type="button"
+            (click)="salir()"
+            class="rounded-lg bg-red-500/20 border border-red-400/30 px-3 py-2 text-xs sm:text-sm font-bold text-red-200 hover:bg-red-500/30 transition cursor-pointer"
+          >
+            <i class="fa-solid fa-right-from-bracket mr-1"></i> Salir
+          </button>
+        </div>
       </div>
-      <div class="safe-x mx-auto max-w-5xl px-4 pb-0 flex gap-1 overflow-x-auto hide-scrollbar">
-        <button (click)="cambiarTab('gestion')" class="whitespace-nowrap rounded-t-xl px-4 py-3 text-sm font-bold transition-colors" [class]="tab() === 'gestion' ? 'bg-slate-50 text-brand-navy-900' : 'bg-brand-navy-800 text-slate-300 hover:bg-white/10'"><i class="fa-solid fa-box-open mr-1"></i> Gestión</button>
-        <button (click)="cambiarTab('csv')" class="whitespace-nowrap rounded-t-xl px-4 py-3 text-sm font-bold transition-colors" [class]="tab() === 'csv' ? 'bg-slate-50 text-brand-navy-900' : 'bg-brand-navy-800 text-slate-300 hover:bg-white/10'"><i class="fa-solid fa-file-csv mr-1"></i> Excel</button>
-        <button (click)="cambiarTab('banners')" class="whitespace-nowrap rounded-t-xl px-4 py-3 text-sm font-bold transition-colors" [class]="tab() === 'banners' ? 'bg-slate-50 text-brand-navy-900' : 'bg-brand-navy-800 text-slate-300 hover:bg-white/10'"><i class="fa-solid fa-images mr-1"></i> Carrusel</button>
+
+      <div class="safe-x mx-auto max-w-6xl px-4 pb-0 flex gap-1.5 overflow-x-auto hide-scrollbar">
+        <button
+          type="button"
+          (click)="cambiarTab('gestion')"
+          class="whitespace-nowrap rounded-t-xl px-4 py-3 text-sm font-bold transition-colors cursor-pointer"
+          [class]="tab() === 'gestion' ? 'bg-slate-100 text-brand-navy-900' : 'bg-brand-navy-800/80 text-slate-300 hover:bg-white/10'"
+        >
+          <i class="fa-solid fa-box-open mr-1.5 text-brand-amber-dark"></i> Gestión de Piezas
+        </button>
+        <button
+          type="button"
+          (click)="cambiarTab('csv')"
+          class="whitespace-nowrap rounded-t-xl px-4 py-3 text-sm font-bold transition-colors cursor-pointer"
+          [class]="tab() === 'csv' ? 'bg-slate-100 text-brand-navy-900' : 'bg-brand-navy-800/80 text-slate-300 hover:bg-white/10'"
+        >
+          <i class="fa-solid fa-file-csv mr-1.5 text-emerald-500"></i> Importar Excel / CSV
+        </button>
+        <button
+          type="button"
+          (click)="cambiarTab('banners')"
+          class="whitespace-nowrap rounded-t-xl px-4 py-3 text-sm font-bold transition-colors cursor-pointer"
+          [class]="tab() === 'banners' ? 'bg-slate-100 text-brand-navy-900' : 'bg-brand-navy-800/80 text-slate-300 hover:bg-white/10'"
+        >
+          <i class="fa-solid fa-images mr-1.5 text-brand-electric"></i> Carrusel Home
+        </button>
       </div>
     </header>
-    <main class="safe-x mx-auto max-w-5xl px-4 py-6 pb-[calc(5rem+env(safe-area-inset-bottom))]">
+
+    <main class="safe-x mx-auto max-w-6xl px-4 py-6 pb-[calc(5rem+env(safe-area-inset-bottom))]">
       @if (mensaje(); as m) {
-        <div class="mb-6 rounded-xl px-4 py-4 text-sm font-bold shadow-sm flex items-start gap-3" [class]="m.tipo === 'ok' ? 'bg-green-100 border border-green-200 text-green-800' : 'bg-red-100 border border-red-200 text-red-800'">
-          <span class="flex-1">{{ m.texto }}</span>
+        <div
+          class="mb-6 rounded-xl px-4 py-3.5 text-sm font-bold shadow-sm flex items-center justify-between gap-3 animate-fade-in"
+          [class]="m.tipo === 'ok' ? 'bg-emerald-50 border border-emerald-200 text-emerald-800' : 'bg-red-50 border border-red-200 text-red-800'"
+        >
+          <div class="flex items-center gap-2.5">
+            <i [class]="m.tipo === 'ok' ? 'fa-solid fa-circle-check text-emerald-600 text-lg' : 'fa-solid fa-triangle-exclamation text-red-600 text-lg'"></i>
+            <span>{{ m.texto }}</span>
+          </div>
+          <button type="button" (click)="mensaje.set(null)" class="text-current opacity-60 hover:opacity-100 p-1 cursor-pointer">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
         </div>
       }
-      
+
       @if (tab() === 'gestion') {
-        <section class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden p-6 mb-6">
+        <section class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden p-5 sm:p-6 mb-6">
+          <!-- Barra de busca rápida para editar peças existentes -->
           @if (!modoEdicion()) {
-            <div class="flex gap-2 mb-6">
-              <input type="text" [formControl]="buscaAdmin" (keydown.enter)="buscarProdutoVisual()" placeholder="Buscar pieza para editar..." class="flex-1 rounded-xl border-2 border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-brand-amber" />
-              <button type="button" (click)="buscarProdutoVisual()" class="rounded-xl bg-brand-navy-800 px-5 font-bold text-white hover:bg-brand-navy-900"><i class="fa-solid fa-magnifying-glass"></i></button>
+            <div class="mb-6">
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                <i class="fa-solid fa-magnifying-glass mr-1 text-brand-navy-700"></i> Buscar pieza existente para editar
+              </label>
+              <div class="flex gap-2">
+                <div class="relative flex-1">
+                  <input
+                    type="text"
+                    [formControl]="buscaAdmin"
+                    (keydown.enter)="buscarProdutoVisual()"
+                    placeholder="Código interno, nombre, marca o código OEM..."
+                    class="w-full rounded-xl border-2 border-slate-200 bg-slate-50 pl-4 pr-10 py-3 text-sm outline-none focus:border-brand-amber focus:bg-white transition-colors"
+                  />
+                  @if (buscaAdmin.value) {
+                    <button
+                      type="button"
+                      (click)="limpiarBusquedaAdmin()"
+                      class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                    >
+                      <i class="fa-solid fa-xmark"></i>
+                    </button>
+                  }
+                </div>
+                <button
+                  type="button"
+                  (click)="buscarProdutoVisual()"
+                  [disabled]="buscandoAdmin()"
+                  class="rounded-xl bg-brand-navy-900 px-5 font-bold text-brand-amber hover:bg-brand-navy-800 transition disabled:opacity-50 cursor-pointer"
+                >
+                  @if (buscandoAdmin()) {
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+                  } @else {
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                  }
+                </button>
+              </div>
             </div>
+
             @if (produtosBuscados().length > 0) {
-              <div class="space-y-3 mb-6 border-b pb-6">
-                @for (p of produtosBuscados(); track p.id) {
-                  <button type="button" (click)="selecionarParaEditar(p)" class="w-full text-left flex flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-sm hover:border-brand-amber">
-                    <span class="font-mono text-xs font-bold text-orange-600">{{ p.codigoInterno }}</span>
-                    <span class="text-sm font-bold text-slate-800">{{ p.nomePeca }}</span>
+              <div class="mb-6 border-b border-slate-200 pb-6">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-bold text-slate-500 uppercase">{{ produtosBuscados().length }} resultado(s) encontrado(s)</span>
+                  <button type="button" (click)="produtosBuscados.set([])" class="text-xs font-bold text-slate-400 hover:text-slate-600 cursor-pointer">
+                    Ocultar lista
                   </button>
-                }
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-72 overflow-y-auto pr-1">
+                  @for (p of produtosBuscados(); track p.id) {
+                    <button
+                      type="button"
+                      (click)="selecionarParaEditar(p)"
+                      class="w-full text-left flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3 hover:border-brand-amber hover:bg-white hover:shadow-sm transition cursor-pointer"
+                    >
+                      <div class="h-12 w-12 shrink-0 rounded-lg bg-white border border-slate-200 flex items-center justify-center overflow-hidden p-1">
+                        @if (p.urlImagen) {
+                          <img [src]="construirUrl(p.urlImagen)" class="max-h-full max-w-full object-contain" [alt]="p.nomePeca" />
+                        } @else {
+                          <i class="fa-solid fa-camera text-slate-300"></i>
+                        }
+                      </div>
+                      <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-2">
+                          <span class="font-mono text-[11px] font-bold text-brand-navy-900 bg-brand-amber/30 px-1.5 py-0.5 rounded">{{ p.codigoInterno }}</span>
+                          <span class="text-[11px] text-slate-400 truncate">{{ p.marcaPrincipal }}</span>
+                        </div>
+                        <p class="text-sm font-bold text-slate-800 truncate mt-0.5">{{ p.nomePeca }}</p>
+                        <p class="text-xs font-bold text-brand-navy-700">₲ {{ carrito.formatearPrecio(p.preco) }} · Stock: {{ p.quantidadeEstoque }}</p>
+                      </div>
+                      <i class="fa-solid fa-pen text-slate-400 text-xs shrink-0"></i>
+                    </button>
+                  }
+                </div>
               </div>
             }
           } @else {
-            <div class="flex items-center justify-between mb-6 bg-blue-50 p-4 rounded-xl border border-blue-100">
-              <p class="font-bold text-brand-navy-800"><i class="fa-solid fa-pen-to-square mr-2"></i> Editando pieza existente</p>
-              <button type="button" (click)="cancelarEdicion()" class="text-sm font-bold text-blue-600 hover:text-brand-navy-900">Cancelar Edición</button>
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6 bg-brand-navy-900 text-white p-4 rounded-xl shadow-sm">
+              <div class="flex items-center gap-3">
+                <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-amber text-brand-navy-900">
+                  <i class="fa-solid fa-pen-to-square"></i>
+                </span>
+                <div>
+                  <p class="font-bold text-sm">Editando pieza: <span class="font-mono text-brand-amber">{{ manualCodigo.getRawValue() }}</span></p>
+                  <p class="text-xs text-slate-300">Los cambios se aplicarán directamente en el catálogo.</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                (click)="cancelarEdicion()"
+                class="rounded-lg bg-white/10 px-3.5 py-2 text-xs font-bold text-white hover:bg-white/20 transition cursor-pointer"
+              >
+                <i class="fa-solid fa-plus mr-1"></i> Nueva Pieza
+              </button>
             </div>
           }
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div class="space-y-4">
-              <div class="grid grid-cols-2 gap-4">
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Coluna 1: Formulário -->
+            <div class="lg:col-span-8 space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <label class="block">
-                  <span class="text-xs font-bold text-slate-600">Código *</span>
-                  <input type="text" [formControl]="manualCodigo" class="mt-1 w-full rounded-xl border-2 border-slate-200 bg-slate-50 px-3 py-3 uppercase focus:border-brand-amber outline-none disabled:opacity-50 disabled:cursor-not-allowed" />
+                  <span class="text-xs font-bold text-slate-600">Código Interno *</span>
+                  <input
+                    type="text"
+                    maxlength="50"
+                    [formControl]="manualCodigo"
+                    placeholder="Ej: ALT-0124"
+                    class="mt-1 w-full rounded-xl border-2 border-slate-200 bg-slate-50 px-3.5 py-3 uppercase font-mono text-sm focus:border-brand-amber focus:bg-white outline-none disabled:opacity-60 disabled:cursor-not-allowed"
+                  />
                 </label>
                 <label class="block">
-                  <span class="text-xs font-bold text-slate-600">Precio (Gs) *</span>
-                  <input type="number" [formControl]="manualPreco" class="mt-1 w-full rounded-xl border-2 border-slate-200 bg-slate-50 px-3 py-3 focus:border-brand-amber outline-none" />
+                  <span class="text-xs font-bold text-slate-600">Precio Unitario (Gs) *</span>
+                  <input
+                    type="number"
+                    min="0"
+                    step="any"
+                    [formControl]="manualPreco"
+                    placeholder="Ej: 450000"
+                    class="mt-1 w-full rounded-xl border-2 border-slate-200 bg-slate-50 px-3.5 py-3 text-sm focus:border-brand-amber focus:bg-white outline-none"
+                  />
                 </label>
               </div>
+
               <label class="block">
                 <span class="text-xs font-bold text-slate-600">Nombre de la Pieza *</span>
-                <input type="text" [formControl]="manualNombre" class="mt-1 w-full rounded-xl border-2 border-slate-200 bg-slate-50 px-3 py-3 focus:border-brand-amber outline-none" />
+                <input
+                  type="text"
+                  maxlength="255"
+                  [formControl]="manualNombre"
+                  placeholder="Ej: Alternador 12V 90A Bosch"
+                  class="mt-1 w-full rounded-xl border-2 border-slate-200 bg-slate-50 px-3.5 py-3 text-sm focus:border-brand-amber focus:bg-white outline-none"
+                />
               </label>
-              <div class="grid grid-cols-2 gap-4">
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <label class="block">
                   <span class="text-xs font-bold text-slate-600">Marca</span>
-                  <input type="text" [formControl]="manualMarca" class="mt-1 w-full rounded-xl border-2 border-slate-200 bg-slate-50 px-3 py-3 focus:border-brand-amber outline-none" />
+                  <input
+                    type="text"
+                    maxlength="100"
+                    [formControl]="manualMarca"
+                    placeholder="Ej: Bosch, Valeo, ZM"
+                    class="mt-1 w-full rounded-xl border-2 border-slate-200 bg-slate-50 px-3.5 py-3 text-sm focus:border-brand-amber focus:bg-white outline-none"
+                  />
                 </label>
                 <label class="block">
                   <span class="text-xs font-bold text-slate-600">Stock</span>
-                  <input type="number" [formControl]="manualEstoque" class="mt-1 w-full rounded-xl border-2 border-slate-200 bg-slate-50 px-3 py-3 focus:border-brand-amber outline-none" />
+                  <input
+                    type="number"
+                    min="0"
+                    [formControl]="manualEstoque"
+                    class="mt-1 w-full rounded-xl border-2 border-slate-200 bg-slate-50 px-3.5 py-3 text-sm focus:border-brand-amber focus:bg-white outline-none"
+                  />
+                </label>
+                <label class="block">
+                  <span class="text-xs font-bold text-slate-600">Categoría</span>
+                  <select
+                    [formControl]="manualCategoria"
+                    class="mt-1 w-full rounded-xl border-2 border-slate-200 bg-slate-50 px-3 py-3 text-sm focus:border-brand-amber focus:bg-white outline-none"
+                  >
+                    @for (s of secciones; track s.id) {
+                      <option [value]="s.id">{{ s.nombre }}</option>
+                    }
+                  </select>
                 </label>
               </div>
-              <label class="block mb-4">
-                <span class="text-xs font-bold text-slate-600">Categoría</span>
-                <select [formControl]="manualCategoria" class="mt-1 w-full rounded-xl border-2 border-slate-200 bg-slate-50 px-3 py-3 focus:border-brand-amber outline-none">
-                  @for (s of secciones; track s.id) { <option [value]="s.id">{{ s.nombre }}</option> }
-                </select>
-              </label>
-              <hr class="border-slate-200">
-              <div class="space-y-3 mb-4">
-                <h4 class="font-bold text-slate-700 text-sm"><i class="fa-solid fa-images mr-2 text-slate-400"></i>Galería de Fotos</h4>
+
+              <hr class="border-slate-200" />
+
+              <!-- Galeria de Fotos -->
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <h4 class="font-bold text-slate-800 text-sm">
+                      <i class="fa-solid fa-images mr-2 text-brand-navy-700"></i>Galería de Fotos
+                    </h4>
+                    <p class="text-[11px] text-slate-500">Las fotos se optimizan automáticamente antes de subir. Toque la estrella para elegir la principal.</p>
+                  </div>
+                  <span class="text-xs font-bold text-slate-400">{{ galeriaAdmin().length }} foto(s)</span>
+                </div>
+
                 <div class="grid grid-cols-3 sm:grid-cols-4 gap-3">
-                  @for(foto of galeriaAdmin(); track $index) {
-                    <div class="aspect-square bg-white border border-slate-200 rounded-lg relative group overflow-hidden flex items-center justify-center">
-                      <img [src]="construirUrl(foto.url)" class="max-h-full max-w-full object-contain p-1" />
-                      <button type="button" (click)="removerFotoGaleria($index)" class="absolute top-1 right-1 bg-red-500 text-white h-6 w-6 rounded-full opacity-0 group-hover:opacity-100 transition-opacity shadow-sm flex items-center justify-center"><i class="fa-solid fa-xmark text-xs"></i></button>
-                      @if($index === 0) { <span class="absolute bottom-0 inset-x-0 bg-brand-navy-800 text-white text-[10px] text-center py-0.5 font-bold">Principal</span> }
+                  @for (foto of galeriaAdmin(); track $index) {
+                    <div
+                      class="aspect-square bg-slate-50 border-2 rounded-xl relative overflow-hidden flex items-center justify-center"
+                      [class]="$index === 0 ? 'border-brand-amber shadow-sm' : 'border-slate-200'"
+                    >
+                      <img [src]="construirUrl(foto.url)" class="max-h-full max-w-full object-contain p-1.5" />
+
+                      <!-- Botão remover (sempre acessível no mobile e desktop) -->
+                      <button
+                        type="button"
+                        (click)="removerFotoGaleria($index)"
+                        title="Eliminar foto"
+                        class="absolute top-1.5 right-1.5 bg-red-600/90 hover:bg-red-600 text-white h-6 w-6 rounded-full shadow flex items-center justify-center cursor-pointer transition"
+                      >
+                        <i class="fa-solid fa-xmark text-xs"></i>
+                      </button>
+
+                      <!-- Botão definir como principal -->
+                      @if ($index > 0) {
+                        <button
+                          type="button"
+                          (click)="definirComoPrincipal($index)"
+                          title="Usar como foto principal"
+                          class="absolute top-1.5 left-1.5 bg-brand-navy-900/80 hover:bg-brand-amber hover:text-brand-navy-900 text-white h-6 w-6 rounded-full shadow flex items-center justify-center cursor-pointer transition"
+                        >
+                          <i class="fa-solid fa-star text-[10px]"></i>
+                        </button>
+                      }
+
+                      @if ($index === 0) {
+                        <span class="absolute bottom-0 inset-x-0 bg-brand-navy-900/90 text-brand-amber text-[10px] text-center py-0.5 font-bold">
+                          <i class="fa-solid fa-star mr-1"></i>Principal
+                        </span>
+                      }
                     </div>
                   }
-                  <label class="aspect-square flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-blue-300 bg-blue-50 hover:bg-blue-100 transition cursor-pointer text-blue-700">
-                    <i class="fa-solid fa-plus text-xl mb-1"></i>
-                    <span class="text-[10px] font-bold">Añadir</span>
-                    <input type="file" accept="image/jpeg,image/png,image/webp" multiple (change)="onArchivoProducto($event)" class="hidden" />
+
+                  <label class="aspect-square flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-brand-navy-700/40 bg-brand-navy-900/5 hover:bg-brand-amber/15 hover:border-brand-amber transition cursor-pointer text-brand-navy-800">
+                    <i class="fa-solid fa-camera text-xl mb-1"></i>
+                    <span class="text-[11px] font-bold">Añadir Fotos</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      multiple
+                      (change)="onArchivoProducto($event)"
+                      class="hidden"
+                    />
                   </label>
                 </div>
               </div>
-              <textarea [formControl]="descripcionProducto" rows="3" placeholder="Descripción pública y aplicaciones..." class="w-full resize-none rounded-xl border-2 border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-brand-amber outline-none"></textarea>
-              <div class="mt-4 border-t border-slate-200 pt-4 space-y-6">
+
+              <!-- Descrição -->
+              <label class="block">
+                <span class="text-xs font-bold text-slate-600">Descripción Técnica / Observaciones</span>
+                <textarea
+                  [formControl]="descripcionProducto"
+                  rows="3"
+                  placeholder="Voltaje, amperaje, medidas, detalles importantes de la pieza..."
+                  class="mt-1 w-full resize-y rounded-xl border-2 border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-brand-amber focus:bg-white outline-none"
+                ></textarea>
+              </label>
+
+              <!-- Códigos OEM e Aplicações -->
+              <div class="grid grid-cols-1 gap-5 pt-2">
                 <!-- Códigos OEM -->
-                <div class="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden">
-                  <div class="flex items-center justify-between bg-slate-100 px-4 py-3 border-b border-slate-200">
-                    <h4 class="font-bold text-slate-700 text-sm"><i class="fa-solid fa-barcode mr-2 text-slate-400"></i>Códigos OEM</h4>
-                    <button type="button" (click)="agregarCodigo()" class="text-xs font-bold bg-white border border-slate-200 px-3 py-1 rounded-md text-brand-navy-700 shadow-sm hover:border-brand-amber transition"><i class="fa-solid fa-plus"></i> Añadir</button>
+                <div class="rounded-xl border border-slate-200 bg-white overflow-hidden">
+                  <div class="flex items-center justify-between bg-slate-50 px-4 py-3 border-b border-slate-200">
+                    <h4 class="font-bold text-slate-700 text-sm">
+                      <i class="fa-solid fa-barcode mr-2 text-brand-navy-700"></i>Códigos OEM / Equivalentes
+                      <span class="ml-1 text-xs font-normal text-slate-400">({{ codigosOem().length }})</span>
+                    </h4>
+                    <button
+                      type="button"
+                      (click)="agregarCodigo()"
+                      class="text-xs font-bold bg-brand-navy-900 text-brand-amber px-3 py-1.5 rounded-lg hover:bg-brand-navy-800 transition cursor-pointer"
+                    >
+                      <i class="fa-solid fa-plus mr-1"></i> Añadir
+                    </button>
                   </div>
-                  <div class="p-4 space-y-2 bg-slate-50">
-                    @if (codigosOem().length === 0) { <p class="text-xs text-slate-400 text-center py-2">Sin códigos OEM.</p> }
-                    @for(c of codigosOem(); track $index) {
-                      <div class="flex gap-2 relative group">
-                        <input type="text" [value]="c.marcaFabricante" (input)="actualizarCodigo($index, 'marcaFabricante', $any($event.target).value)" placeholder="Marca (Ej: Bosch)" class="w-2/5 rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-brand-amber">
-                        <input type="text" [value]="c.codigo" (input)="actualizarCodigo($index, 'codigo', $any($event.target).value)" placeholder="Código" class="w-3/5 rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-brand-amber font-mono">
-                        <button type="button" (click)="removerCodigo($index)" class="absolute right-[-10px] top-[-10px] bg-red-100 text-red-600 h-6 w-6 rounded-full opacity-0 group-hover:opacity-100 transition-opacity shadow-sm"><i class="fa-solid fa-xmark text-xs"></i></button>
+                  <div class="p-3.5 space-y-2 bg-slate-50/50">
+                    @if (codigosOem().length === 0) {
+                      <p class="text-xs text-slate-400 text-center py-2">Sin códigos OEM registrados.</p>
+                    }
+                    @for (c of codigosOem(); track $index) {
+                      <div class="flex items-center gap-2">
+                        <input
+                          type="text"
+                          maxlength="100"
+                          [value]="c.marcaFabricante"
+                          (input)="actualizarCodigo($index, 'marcaFabricante', $any($event.target).value)"
+                          placeholder="Marca (Ej: Bosch)"
+                          class="w-2/5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-brand-amber"
+                        />
+                        <input
+                          type="text"
+                          maxlength="80"
+                          [value]="c.codigo"
+                          (input)="actualizarCodigo($index, 'codigo', $any($event.target).value)"
+                          placeholder="Código"
+                          class="flex-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-brand-amber font-mono"
+                        />
+                        <button
+                          type="button"
+                          (click)="removerCodigo($index)"
+                          title="Quitar código"
+                          class="h-9 w-9 shrink-0 rounded-lg bg-red-50 text-red-600 hover:bg-red-600 hover:text-white transition flex items-center justify-center cursor-pointer"
+                        >
+                          <i class="fa-solid fa-trash text-xs"></i>
+                        </button>
                       </div>
                     }
                   </div>
                 </div>
-                <!-- Aplicaciones -->
-                <div class="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden">
-                  <div class="flex items-center justify-between bg-slate-100 px-4 py-3 border-b border-slate-200">
-                    <h4 class="font-bold text-slate-700 text-sm"><i class="fa-solid fa-car mr-2 text-slate-400"></i>Aplicaciones</h4>
-                    <button type="button" (click)="agregarAplicacao()" class="text-xs font-bold bg-white border border-slate-200 px-3 py-1 rounded-md text-brand-navy-700 shadow-sm hover:border-brand-amber transition"><i class="fa-solid fa-plus"></i> Añadir</button>
+
+                <!-- Aplicações -->
+                <div class="rounded-xl border border-slate-200 bg-white overflow-hidden">
+                  <div class="flex items-center justify-between bg-slate-50 px-4 py-3 border-b border-slate-200">
+                    <h4 class="font-bold text-slate-700 text-sm">
+                      <i class="fa-solid fa-car mr-2 text-brand-navy-700"></i>Aplicaciones de Vehículos
+                      <span class="ml-1 text-xs font-normal text-slate-400">({{ aplicacoes().length }})</span>
+                    </h4>
+                    <button
+                      type="button"
+                      (click)="agregarAplicacao()"
+                      class="text-xs font-bold bg-brand-navy-900 text-brand-amber px-3 py-1.5 rounded-lg hover:bg-brand-navy-800 transition cursor-pointer"
+                    >
+                      <i class="fa-solid fa-plus mr-1"></i> Añadir
+                    </button>
                   </div>
-                  <div class="p-4 space-y-3 bg-slate-50">
-                    @if (aplicacoes().length === 0) { <p class="text-xs text-slate-400 text-center py-2">Sin aplicaciones.</p> }
-                    @for(a of aplicacoes(); track $index) {
-                      <div class="flex flex-col gap-2 p-3 bg-white border border-slate-200 shadow-sm rounded-lg relative group">
-                        <button type="button" (click)="removerAplicacao($index)" class="absolute right-[-10px] top-[-10px] bg-red-100 text-red-600 h-6 w-6 rounded-full opacity-0 group-hover:opacity-100 transition-opacity shadow-sm"><i class="fa-solid fa-xmark text-xs"></i></button>
-                        <div class="flex gap-2">
-                          <input type="text" [value]="a.montadora" (input)="actualizarAplicacao($index, 'montadora', $any($event.target).value)" placeholder="Montadora (Ej: VW)" class="w-1/2 rounded-md border border-slate-200 px-3 py-2 text-sm outline-none focus:border-brand-amber">
-                          <input type="text" [value]="a.veiculo" (input)="actualizarAplicacao($index, 'veiculo', $any($event.target).value)" placeholder="Vehículo (Ej: Amarok)" class="w-1/2 rounded-md border border-slate-200 px-3 py-2 text-sm outline-none focus:border-brand-amber">
+                  <div class="p-3.5 space-y-2.5 bg-slate-50/50">
+                    @if (aplicacoes().length === 0) {
+                      <p class="text-xs text-slate-400 text-center py-2">Sin aplicaciones registradas.</p>
+                    }
+                    @for (a of aplicacoes(); track $index) {
+                      <div class="p-3 bg-white border border-slate-200 rounded-xl space-y-2">
+                        <div class="flex items-center gap-2">
+                          <input
+                            type="text"
+                            maxlength="80"
+                            [value]="a.montadora"
+                            (input)="actualizarAplicacao($index, 'montadora', $any($event.target).value)"
+                            placeholder="Montadora (Ej: Toyota)"
+                            class="w-1/2 rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-brand-amber"
+                          />
+                          <input
+                            type="text"
+                            maxlength="120"
+                            [value]="a.veiculo"
+                            (input)="actualizarAplicacao($index, 'veiculo', $any($event.target).value)"
+                            placeholder="Vehículo (Ej: Hilux 2.8)"
+                            class="w-1/2 rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-brand-amber"
+                          />
+                          <button
+                            type="button"
+                            (click)="removerAplicacao($index)"
+                            title="Quitar aplicación"
+                            class="h-9 w-9 shrink-0 rounded-lg bg-red-50 text-red-600 hover:bg-red-600 hover:text-white transition flex items-center justify-center cursor-pointer"
+                          >
+                            <i class="fa-solid fa-trash text-xs"></i>
+                          </button>
                         </div>
-                        <div class="flex gap-2">
-                          <input type="number" [value]="a.anoInicio" (input)="actualizarAplicacao($index, 'anoInicio', $any($event.target).value)" placeholder="Año Inicio" class="w-1/2 rounded-md border border-slate-200 px-3 py-2 text-sm outline-none focus:border-brand-amber">
-                          <input type="number" [value]="a.anoFim" (input)="actualizarAplicacao($index, 'anoFim', $any($event.target).value)" placeholder="Año Fin" class="w-1/2 rounded-md border border-slate-200 px-3 py-2 text-sm outline-none focus:border-brand-amber">
+                        <div class="grid grid-cols-2 gap-2">
+                          <input
+                            type="number"
+                            [value]="a.anoInicio ?? ''"
+                            (input)="actualizarAplicacao($index, 'anoInicio', $any($event.target).value)"
+                            placeholder="Año Inicio (Ej: 2016)"
+                            class="rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-brand-amber"
+                          />
+                          <input
+                            type="number"
+                            [value]="a.anoFim ?? ''"
+                            (input)="actualizarAplicacao($index, 'anoFim', $any($event.target).value)"
+                            placeholder="Año Fin (Ej: 2024)"
+                            class="rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-brand-amber"
+                          />
                         </div>
                       </div>
                     }
                   </div>
                 </div>
               </div>
-              <div class="flex gap-3 pt-2">
-                <button type="button" (click)="guardarProducto()" [disabled]="guardando()" class="flex-1 rounded-xl bg-brand-whatsapp py-4 text-lg font-bold text-white shadow-lg disabled:bg-slate-300 hover:bg-brand-whatsapp-dark transition">
-                  <i class="fa-solid fa-floppy-disk mr-2"></i> {{ modoEdicion() ? 'Guardar Cambios' : 'Crear Producto' }}
+
+              <!-- Ações -->
+              <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                <button
+                  type="button"
+                  (click)="guardarProducto()"
+                  [disabled]="guardando()"
+                  class="flex-1 rounded-xl bg-brand-whatsapp py-4 text-base font-bold text-white shadow-lg shadow-emerald-500/20 disabled:bg-slate-300 disabled:shadow-none hover:bg-brand-whatsapp-dark transition cursor-pointer"
+                >
+                  @if (guardando()) {
+                    <i class="fa-solid fa-spinner fa-spin mr-2"></i> {{ estadoProgreso() || 'Guardando...' }}
+                  } @else {
+                    <i class="fa-solid fa-floppy-disk mr-2"></i> {{ modoEdicion() ? 'Guardar Cambios' : 'Crear Pieza' }}
+                  }
                 </button>
                 @if (modoEdicion()) {
-                  <button type="button" (click)="eliminarProducto()" [disabled]="guardando()" class="px-5 rounded-xl bg-red-100 text-red-600 font-bold hover:bg-red-500 hover:text-white transition">
-                    <i class="fa-solid fa-trash"></i>
+                  <button
+                    type="button"
+                    (click)="eliminarProducto()"
+                    [disabled]="guardando()"
+                    class="px-5 py-4 rounded-xl bg-red-50 border border-red-200 text-red-600 font-bold hover:bg-red-600 hover:text-white transition cursor-pointer"
+                  >
+                    <i class="fa-solid fa-trash mr-1"></i> Eliminar
                   </button>
                 }
               </div>
             </div>
+
             <!-- Coluna 2: Live Preview -->
-            <div class="flex flex-col items-center bg-slate-50 rounded-2xl border-2 border-dashed border-slate-200 p-6 justify-start">
-              <span class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-6"><i class="fa-solid fa-eye mr-2"></i>Vista Previa en Vivo</span>
-              <div class="w-full max-w-[240px] bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col pointer-events-none">
+            <div class="lg:col-span-4 flex flex-col items-center bg-slate-50 rounded-2xl border-2 border-dashed border-slate-200 p-6 justify-start">
+              <span class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-5">
+                <i class="fa-solid fa-eye mr-1.5"></i>Vista Previa en Tienda
+              </span>
+
+              <div class="w-full max-w-[260px] bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden flex flex-col pointer-events-none">
                 <div class="aspect-square bg-slate-50 p-4 flex items-center justify-center relative">
-                  @if (previewProducto) { <img [src]="previewProducto" class="max-h-full max-w-full object-contain mix-blend-multiply" /> } @else { <i class="fa-solid fa-camera text-slate-200 text-5xl"></i> }
-                  <span class="absolute top-3 left-3 bg-brand-navy-800 text-white text-[10px] font-bold px-2 py-1 rounded shadow-sm">{{ manualCodigo.value || 'CÓDIGO' }}</span>
+                  @if (previewProducto) {
+                    <img [src]="previewProducto" class="max-h-full max-w-full object-contain mix-blend-multiply" />
+                  } @else {
+                    <div class="flex flex-col items-center text-slate-300">
+                      <i class="fa-solid fa-bolt text-4xl mb-1"></i>
+                      <span class="text-[10px] font-semibold uppercase">Sin foto</span>
+                    </div>
+                  }
+                  <span class="absolute top-3 left-3 bg-brand-navy-900 text-brand-amber text-[10px] font-mono font-bold px-2.5 py-1 rounded-md shadow-sm">
+                    {{ manualCodigo.getRawValue() || 'CÓDIGO' }}
+                  </span>
                 </div>
                 <div class="p-4 flex flex-col flex-1 border-t border-slate-100">
                   <span class="text-[11px] font-bold text-brand-amber-dark uppercase tracking-wider mb-1">{{ manualMarca.value || 'Marca' }}</span>
-                  <h4 class="text-sm font-bold text-slate-800 leading-snug mb-3 flex-1">{{ manualNombre.value || 'Nombre del repuesto' }}</h4>
-                  <div class="flex items-end justify-between mt-auto">
+                  <h4 class="text-sm font-bold text-slate-800 leading-snug mb-3 flex-1 line-clamp-2">{{ manualNombre.value || 'Nombre del repuesto' }}</h4>
+                  <div class="flex items-end justify-between mt-auto pt-2 border-t border-slate-100">
                     <div class="flex flex-col">
-                      <span class="text-[10px] text-slate-400 font-medium uppercase mb-0.5">Precio Unitario</span>
+                      <span class="text-[10px] text-slate-400 font-medium uppercase mb-0.5">Precio</span>
                       <span class="text-base font-black text-brand-navy-900 leading-none">₲ {{ carrito.formatearPrecio(manualPreco.value || 0) }}</span>
                     </div>
-                    <div class="h-10 w-10 shrink-0 rounded-full bg-slate-100 text-brand-navy-700 flex items-center justify-center"><i class="fa-solid fa-cart-plus"></i></div>
+                    <div class="h-10 w-10 shrink-0 rounded-xl bg-brand-navy-900 text-brand-amber flex items-center justify-center">
+                      <i class="fa-solid fa-cart-plus"></i>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -192,65 +552,108 @@
           </div>
         </section>
       }
-      
+
       @if (tab() === 'csv') {
-        <section class="rounded-2xl border border-slate-200 bg-white p-6 text-center">
-          <i class="fa-solid fa-file-excel text-5xl text-green-600 mb-4"></i>
-          <h2 class="text-xl font-bold text-slate-800 mb-4">Actualizar Catálogo por Excel</h2>
-          <label class="block w-full rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 py-10 cursor-pointer mb-4 hover:bg-slate-100">
-            <span class="font-bold text-brand-navy-600">Seleccionar archivo .CSV</span>
+        <section class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 text-center shadow-sm">
+          <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 mb-4">
+            <i class="fa-solid fa-file-excel text-3xl"></i>
+          </div>
+          <h2 class="text-xl font-extrabold text-brand-navy-900 mb-2">Actualizar Catálogo por CSV</h2>
+          <p class="text-xs text-slate-500 max-w-md mx-auto mb-6">
+            Columnas esperadas: <span class="font-mono font-semibold text-slate-700">codigo_interno, nome_peca, marca, preco, estoque, categoria</span>. Los códigos existentes se actualizan sin borrar sus fotos.
+          </p>
+          <label class="block w-full rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 py-10 cursor-pointer mb-4 hover:bg-slate-100 hover:border-brand-amber transition">
+            <i class="fa-solid fa-cloud-arrow-up text-2xl text-brand-navy-700 mb-2 block"></i>
+            <span class="font-bold text-brand-navy-800 text-sm">Seleccionar archivo .CSV</span>
             <input type="file" accept=".csv" (change)="onArchivoCsv($event)" class="hidden" />
           </label>
-          @if (archivoCsv) { <p class="mb-4 font-bold text-sm">{{ archivoCsv.name }}</p> }
-          <button type="button" (click)="subirCsv()" [disabled]="!archivoCsv || guardando()" class="w-full rounded-xl bg-brand-navy-800 py-4 font-bold text-white">Importar</button>
+          @if (archivoCsv) {
+            <p class="mb-4 font-bold text-sm text-emerald-700">
+              <i class="fa-solid fa-file-csv mr-1"></i> {{ archivoCsv.name }}
+            </p>
+          }
+          <button
+            type="button"
+            (click)="subirCsv()"
+            [disabled]="!archivoCsv || guardando()"
+            class="w-full rounded-xl bg-brand-navy-900 py-4 font-bold text-brand-amber disabled:bg-slate-300 disabled:text-slate-500 hover:bg-brand-navy-800 transition cursor-pointer"
+          >
+            @if (guardando()) {
+              <i class="fa-solid fa-spinner fa-spin mr-2"></i> {{ estadoProgreso() || 'Importando...' }}
+            } @else {
+              <i class="fa-solid fa-upload mr-2"></i> Importar Archivo
+            }
+          </button>
         </section>
       }
-      
+
       @if (tab() === 'banners') {
         <section class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden p-6 space-y-6">
-          <div class="grid grid-cols-2 gap-4">
-            <label class="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-blue-300 bg-blue-50 py-6 cursor-pointer hover:bg-blue-100 text-blue-700">
-              <i class="fa-solid fa-image text-3xl mb-2"></i><span class="font-bold text-sm">Subir Imagen</span>
-              <input type="file" accept="image/jpeg,image/png,image/webp" (change)="subirBanner($event, 'imagen')" class="hidden" [disabled]="guardando()" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-brand-navy-700/40 bg-brand-navy-900/5 py-6 cursor-pointer hover:bg-brand-amber/10 hover:border-brand-amber text-brand-navy-900 transition">
+              <i class="fa-solid fa-image text-3xl mb-2 text-brand-navy-700"></i>
+              <span class="font-bold text-sm">Subir Imagen de Banner</span>
+              <span class="text-[11px] text-slate-500 mt-0.5">Optimización automática JPG/PNG/WEBP</span>
+              <input type="file" accept="image/*" (change)="subirBanner($event, 'imagen')" class="hidden" [disabled]="guardando()" />
             </label>
-            <label class="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-purple-300 bg-purple-50 py-6 cursor-pointer hover:bg-purple-100 text-purple-700">
-              <i class="fa-solid fa-video text-3xl mb-2"></i><span class="font-bold text-sm">Subir Video</span>
+            <label class="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-purple-300 bg-purple-50 py-6 cursor-pointer hover:bg-purple-100 text-purple-800 transition">
+              <i class="fa-solid fa-video text-3xl mb-2"></i>
+              <span class="font-bold text-sm">Subir Video MP4</span>
+              <span class="text-[11px] text-purple-600/80 mt-0.5">Reproducción automática en silencio</span>
               <input type="file" accept="video/mp4" (change)="subirBanner($event, 'video')" class="hidden" [disabled]="guardando()" />
             </label>
           </div>
+
           <div class="mt-6">
-            <h3 class="text-sm font-bold text-slate-400 uppercase tracking-widest mb-4">Vista Previa del Carrusel</h3>
-            <div class="w-full h-[200px] sm:h-[300px] rounded-2xl overflow-hidden shadow-lg bg-black relative flex items-center justify-center">
+            <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">Vista Previa del Carrusel</h3>
+            <div class="w-full h-[200px] sm:h-[300px] rounded-2xl overflow-hidden shadow-lg bg-brand-navy-950 relative flex items-center justify-center">
               @if (banners().length > 0) {
                 @if (banners()[0].tipo === 'video') {
-                  <video [src]="construirUrl(banners()[0].url)" autoplay loop muted class="w-full h-full object-cover opacity-60"></video>
+                  <video [src]="construirUrl(banners()[0].url)" autoplay loop muted playsinline class="w-full h-full object-cover opacity-75"></video>
                 } @else {
-                  <img [src]="construirUrl(banners()[0].url)" class="w-full h-full object-cover opacity-60" />
+                  <img [src]="construirUrl(banners()[0].url)" class="w-full h-full object-cover opacity-75" />
                 }
               } @else {
-                <div class="w-full h-full bg-brand-navy-900 flex items-center justify-center text-white font-bold opacity-80">Banner Padrón Azul</div>
+                <div class="w-full h-full bg-electric-hero flex items-center justify-center text-white font-bold">
+                  Banner Principal SulBrasil
+                </div>
               }
               <div class="absolute inset-0 flex flex-col items-center justify-center z-10 pointer-events-none">
-                 <h2 class="text-2xl sm:text-4xl font-extrabold text-white drop-shadow-md">Así se verá en la tienda</h2>
+                <span class="rounded-full bg-brand-navy-900/70 px-4 py-1.5 text-xs font-bold text-brand-amber backdrop-blur-sm">
+                  Así se verá en la tienda
+                </span>
               </div>
             </div>
           </div>
-          <hr class="border-slate-200">
-          <div class="space-y-4">
-            <h3 class="font-bold text-slate-700">Administrar Slides Activos</h3>
+
+          <hr class="border-slate-200" />
+
+          <div class="space-y-3">
+            <h3 class="font-bold text-slate-700 text-sm">Slides Activos ({{ banners().length }})</h3>
+            @if (banners().length === 0) {
+              <p class="text-xs text-slate-400 py-4 text-center">No hay banners personalizados. Se mostrará el banner principal de SulBrasil.</p>
+            }
             @for (b of banners(); track b.id; let i = $index) {
-              <div class="flex items-center gap-4 rounded-xl border border-slate-200 p-3 bg-slate-50 shadow-sm">
-                <div class="h-16 w-24 rounded-lg overflow-hidden bg-black flex items-center justify-center shrink-0 relative">
+              <div class="flex items-center gap-4 rounded-xl border border-slate-200 p-3 bg-slate-50">
+                <div class="h-16 w-28 rounded-lg overflow-hidden bg-brand-navy-950 flex items-center justify-center shrink-0 relative">
                   @if (b.tipo === 'video') {
                     <video [src]="construirUrl(b.url)" class="h-full w-full object-cover opacity-80" muted></video>
-                    <i class="fa-solid fa-play absolute text-white text-xl"></i>
-                  } @else { <img [src]="construirUrl(b.url)" class="h-full w-full object-cover"> }
+                    <i class="fa-solid fa-play absolute text-white text-lg"></i>
+                  } @else {
+                    <img [src]="construirUrl(b.url)" class="h-full w-full object-cover" />
+                  }
                 </div>
-                <div class="flex-1">
+                <div class="flex-1 min-w-0">
                   <p class="font-bold text-sm text-slate-800">Slide {{ i + 1 }}</p>
                   <p class="text-xs text-slate-500 uppercase">{{ b.tipo }}</p>
                 </div>
-                <button (click)="eliminarBanner(b.id)" class="h-10 w-10 rounded-full bg-white text-red-500 shadow-sm border border-slate-200 hover:bg-red-50"><i class="fa-solid fa-trash"></i></button>
+                <button
+                  type="button"
+                  (click)="eliminarBanner(b.id)"
+                  class="h-10 w-10 rounded-xl bg-white text-red-500 shadow-sm border border-slate-200 hover:bg-red-600 hover:text-white transition cursor-pointer"
+                >
+                  <i class="fa-solid fa-trash"></i>
+                </button>
               </div>
             }
           </div>

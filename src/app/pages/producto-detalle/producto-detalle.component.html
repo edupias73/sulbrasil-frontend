@@ -1,34 +1,67 @@
-<div class="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/60 backdrop-blur-sm overscroll-none md:items-center md:p-4" role="dialog" aria-modal="true" (click)="cerrarModal()">
-  <!-- Aqui está a mágica: overflow-y-auto no mobile, overflow-hidden no md (PC) -->
-  <div class="sheet-bottom scroll-touch flex max-h-[94dvh] w-full max-w-5xl flex-col overflow-y-auto overscroll-contain rounded-t-3xl bg-white shadow-2xl md:max-h-[85vh] md:overflow-hidden md:rounded-2xl md:flex-row" (click)="$event.stopPropagation()">
-    
+<div
+  class="fixed inset-0 z-50 flex items-end justify-center bg-brand-navy-950/70 backdrop-blur-xs overscroll-none md:items-center md:p-4"
+  role="dialog"
+  aria-modal="true"
+  (click)="cerrarModal()"
+>
+  <div
+    class="sheet-bottom scroll-touch flex max-h-[94dvh] w-full max-w-5xl flex-col overflow-y-auto overscroll-contain rounded-t-3xl bg-white shadow-2xl md:max-h-[88vh] md:overflow-hidden md:rounded-2xl md:flex-row animate-fade-in"
+    (click)="$event.stopPropagation()"
+  >
     <!-- Asa para mobile -->
     <div class="flex shrink-0 justify-center pt-3 md:hidden" aria-hidden="true">
       <span class="h-1.5 w-14 rounded-full bg-slate-300"></span>
     </div>
 
-    <!-- COLUNA ESQUERDA (Imagem e Resumo) -->
-    <div class="flex flex-col md:w-[45%] md:border-r border-slate-200 bg-white">
-      <div class="relative flex-1 min-h-[200px] md:min-h-[300px] bg-slate-50 flex flex-col items-center justify-center p-4">
-        <!-- Botão fechar (Apenas Mobile) -->
-        <button (click)="cerrarModal()" class="absolute top-2 right-2 md:hidden h-10 w-10 z-10 rounded-full bg-white/50 backdrop-blur text-slate-800 shadow-sm"><i class="fa-solid fa-xmark"></i></button>
-        
+    <!-- COLUNA ESQUERDA (Galeria e Resumo) -->
+    <div class="flex flex-col md:w-[46%] md:border-r border-slate-200 bg-white">
+      <div class="relative flex-1 min-h-[220px] md:min-h-[300px] bg-slate-50 flex flex-col items-center justify-center p-4">
+        <!-- Botão fechar (Mobile) -->
+        <button
+          type="button"
+          (click)="cerrarModal()"
+          class="absolute top-2.5 right-2.5 md:hidden h-9 w-9 z-10 rounded-full bg-white/80 backdrop-blur text-slate-800 shadow-sm cursor-pointer"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
         <!-- FOTO PRINCIPAL -->
-        <div class="flex-1 flex items-center justify-center w-full relative mb-4 mt-6 md:mt-0">
-          @if (fotoAtual()) {
-            <img [src]="fotoAtual()" [alt]="produto.nomePeca" class="max-h-[25vh] md:max-h-[35vh] w-auto object-contain mix-blend-multiply transition-opacity duration-300" />
+        <div class="flex-1 flex items-center justify-center w-full relative mb-3 mt-4 md:mt-0">
+          @if (fotoAtual() && !fotoConErro()) {
+            <button
+              type="button"
+              (click)="zoomAbierto.set(true)"
+              title="Ampliar imagen"
+              class="group relative flex items-center justify-center cursor-zoom-in"
+            >
+              <img
+                [src]="fotoAtual()"
+                (error)="fotoConErro.set(true)"
+                [alt]="produto.nomePeca"
+                class="max-h-[26vh] md:max-h-[36vh] w-auto object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
+              />
+              <span class="absolute bottom-1 right-1 rounded-full bg-brand-navy-900/75 text-white px-2.5 py-1 text-[10px] font-bold opacity-0 group-hover:opacity-100 transition">
+                <i class="fa-solid fa-magnifying-glass-plus mr-1"></i> Ampliar
+              </span>
+            </button>
           } @else {
-            <i class="fa-solid fa-camera text-slate-200 text-6xl"></i>
+            <div class="flex flex-col items-center text-slate-300 py-8">
+              <i class="fa-solid fa-bolt text-5xl mb-2 opacity-60"></i>
+              <span class="text-xs font-bold uppercase tracking-wider">Sin imagen disponible</span>
+            </div>
           }
         </div>
 
-        <!-- MINIATURAS (THUMBNAILS) -->
+        <!-- MINIATURAS -->
         @if (galeriaCompletas.length > 1) {
-          <div class="flex gap-2 overflow-x-auto w-full justify-center pb-2 hide-scrollbar">
+          <div class="flex gap-2 overflow-x-auto w-full justify-center pb-1 hide-scrollbar">
             @for (foto of galeriaCompletas; track $index) {
-              <button type="button" (click)="mudarFoto(foto)" 
-                      class="h-14 w-14 sm:h-16 sm:w-16 shrink-0 rounded-lg border-2 overflow-hidden bg-white flex items-center justify-center transition-all"
-                      [class]="fotoAtual() === foto ? 'border-brand-amber shadow-md scale-105' : 'border-slate-200 hover:border-slate-300 opacity-60 hover:opacity-100'">
+              <button
+                type="button"
+                (click)="mudarFoto(foto)"
+                class="h-14 w-14 sm:h-16 sm:w-16 shrink-0 rounded-xl border-2 overflow-hidden bg-white flex items-center justify-center transition-all cursor-pointer"
+                [class]="fotoAtual() === foto ? 'border-brand-amber shadow-md scale-105' : 'border-slate-200 hover:border-slate-300 opacity-65 hover:opacity-100'"
+              >
                 <img [src]="foto" class="max-h-full max-w-full object-contain mix-blend-multiply p-1" />
               </button>
             }
@@ -36,60 +69,114 @@
         }
       </div>
 
-      <!-- Resumo Azul Inferior -->
-      <div class="p-5 bg-gradient-to-r from-brand-navy-800 to-blue-700 text-white shrink-0 z-10 shadow-[0_-4px_10px_rgba(0,0,0,0.1)]">
-        <p class="font-mono text-xs font-bold text-brand-amber">{{ produto.codigoInterno }}</p>
-        <h2 id="detalle-titulo" class="mt-1 text-xl font-bold leading-snug">{{ produto.nomePeca }}</h2>
-        <p class="mt-1 text-sm text-blue-100">{{ produto.marcaPrincipal }}</p>
-        <button type="button" (click)="anadirAlCarrito()" class="mt-5 touch-row flex w-full items-center justify-center gap-2 rounded-xl bg-brand-whatsapp py-3.5 text-base font-bold shadow-lg active:scale-95 hover:bg-brand-whatsapp-dark transition-transform">
-          <i class="fa-solid fa-plus"></i> Añadir a mi Pedido
+      <!-- Resumo Azul Elétrico Inferior -->
+      <div class="p-5 bg-electric-hero text-white shrink-0 z-10 shadow-[0_-4px_12px_rgba(0,0,0,0.12)]">
+        <div class="flex items-center justify-between gap-2">
+          <button
+            type="button"
+            (click)="copiarCodigo(produto.codigoInterno)"
+            class="inline-flex items-center gap-1.5 font-mono text-xs font-extrabold text-brand-amber bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-lg transition cursor-pointer"
+            title="Copiar código interno"
+          >
+            <span>{{ produto.codigoInterno }}</span>
+            <i [class]="codigoCopiado() === produto.codigoInterno ? 'fa-solid fa-check text-emerald-400' : 'fa-regular fa-copy opacity-80'"></i>
+          </button>
+
+          <span class="text-xs font-bold text-brand-electric uppercase tracking-wider">
+            {{ produto.marcaPrincipal || 'Genérico' }}
+          </span>
+        </div>
+
+        <h2 id="detalle-titulo" class="mt-2.5 text-lg sm:text-xl font-extrabold leading-snug">
+          {{ produto.nomePeca }}
+        </h2>
+
+        <div class="mt-3 flex items-baseline justify-between border-t border-white/15 pt-3">
+          <div>
+            <span class="text-[10px] uppercase tracking-wider text-slate-300 font-semibold block">Precio Unitario</span>
+            <span class="text-2xl font-black text-brand-amber">₲ {{ carrito.formatearPrecio(produto.preco) }}</span>
+          </div>
+          @if (produto.quantidadeEstoque > 0) {
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 px-3 py-1 text-[11px] font-bold text-emerald-300">
+              <i class="fa-solid fa-circle-check"></i> Disponible
+            </span>
+          }
+        </div>
+
+        <button
+          type="button"
+          (click)="anadirAlCarrito()"
+          class="mt-4 touch-row flex w-full items-center justify-center gap-2 rounded-xl bg-brand-whatsapp py-3.5 text-base font-extrabold text-white shadow-lg shadow-emerald-500/25 active:scale-95 hover:bg-brand-whatsapp-dark transition cursor-pointer"
+        >
+          <i class="fa-solid fa-cart-plus"></i> Añadir a mi Lista de Pedido
         </button>
       </div>
     </div>
 
     <!-- COLUNA DIREITA (Descrição, Abas e Tabelas) -->
-    <!-- Mágica 2: md:h-full em vez de h-full para destravar o mobile -->
-    <div class="flex flex-col md:w-[55%] bg-slate-50 md:h-full md:overflow-hidden">
-      
+    <div class="flex flex-col md:w-[54%] bg-slate-50 md:h-full md:overflow-hidden">
       <!-- Cabeçalho Abas -->
       <div class="flex shrink-0 border-b border-slate-200 bg-white justify-between">
         <div class="flex flex-1">
-          <button type="button" (click)="seleccionarTab('aplicaciones')" class="flex-1 py-4 text-sm font-bold transition-colors" [class]="tabActiva() === 'aplicaciones' ? 'border-b-2 border-brand-navy-700 text-brand-navy-800' : 'text-slate-500 hover:text-slate-700'">Aplicaciones</button>
-          <button type="button" (click)="seleccionarTab('codigos')" class="flex-1 py-4 text-sm font-bold transition-colors" [class]="tabActiva() === 'codigos' ? 'border-b-2 border-brand-navy-700 text-brand-navy-800' : 'text-slate-500 hover:text-slate-700'">Códigos OEM</button>
+          <button
+            type="button"
+            (click)="seleccionarTab('aplicaciones')"
+            class="flex-1 py-4 text-xs sm:text-sm font-extrabold transition-colors cursor-pointer"
+            [class]="tabActiva() === 'aplicaciones' ? 'border-b-3 border-brand-amber text-brand-navy-900 bg-slate-50/50' : 'text-slate-500 hover:text-slate-700'"
+          >
+            <i class="fa-solid fa-car mr-1.5"></i> Aplicaciones ({{ produto.aplicacoesVeiculo.length }})
+          </button>
+          <button
+            type="button"
+            (click)="seleccionarTab('codigos')"
+            class="flex-1 py-4 text-xs sm:text-sm font-extrabold transition-colors cursor-pointer"
+            [class]="tabActiva() === 'codigos' ? 'border-b-3 border-brand-amber text-brand-navy-900 bg-slate-50/50' : 'text-slate-500 hover:text-slate-700'"
+          >
+            <i class="fa-solid fa-barcode mr-1.5"></i> Códigos OEM ({{ produto.codigosCruzados.length }})
+          </button>
         </div>
-        <!-- Botão fechar (Apenas PC) -->
-        <button (click)="cerrarModal()" class="hidden md:flex items-center justify-center w-14 border-l border-slate-100 text-slate-400 hover:bg-slate-100 hover:text-red-500 transition-colors"><i class="fa-solid fa-xmark text-lg"></i></button>
+        <button
+          type="button"
+          (click)="cerrarModal()"
+          class="hidden md:flex items-center justify-center w-14 border-l border-slate-100 text-slate-400 hover:bg-red-50 hover:text-red-500 transition-colors cursor-pointer"
+        >
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
       </div>
 
       <!-- Conteúdo Rolável -->
       <div class="scroll-touch min-h-0 flex-1 md:overflow-y-auto p-4 md:p-6">
         @if (produto.descripcion) {
-          <div class="mb-6 p-4 bg-white rounded-xl border border-slate-200 shadow-sm">
-            <h3 class="text-[10px] font-bold uppercase text-slate-400 mb-2 tracking-wider"><i class="fa-solid fa-circle-info mr-1"></i> Descripción de la pieza</h3>
+          <div class="mb-5 p-4 bg-white rounded-xl border border-slate-200 shadow-xs">
+            <h3 class="text-[10px] font-extrabold uppercase text-brand-navy-700 mb-2 tracking-wider">
+              <i class="fa-solid fa-circle-info mr-1 text-brand-amber-dark"></i> Descripción técnica
+            </h3>
             <p class="text-sm text-slate-700 leading-relaxed whitespace-pre-line">{{ produto.descripcion }}</p>
           </div>
         }
 
-        <!-- Tabelas -->
         @if (tabActiva() === 'aplicaciones') {
           @if (produto.aplicacoesVeiculo.length === 0) {
-            <div class="py-10 text-center text-slate-400"><i class="fa-solid fa-car text-3xl mb-2"></i><p class="text-sm">Sin aplicaciones registradas.</p></div>
+            <div class="py-12 text-center text-slate-400">
+              <i class="fa-solid fa-car text-3xl mb-2 opacity-60"></i>
+              <p class="text-sm font-semibold">Sin aplicaciones registradas.</p>
+            </div>
           } @else {
-            <div class="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+            <div class="rounded-xl border border-slate-200 bg-white shadow-xs overflow-hidden">
               <table class="w-full text-left text-sm">
-                <thead class="bg-slate-100 text-xs uppercase text-slate-600">
+                <thead class="bg-brand-navy-900 text-[11px] uppercase text-slate-200">
                   <tr>
-                    <th class="px-3 py-3 font-bold border-b border-slate-200">Montadora</th>
-                    <th class="px-3 py-3 font-bold border-b border-slate-200">Vehículo</th>
-                    <th class="px-3 py-3 font-bold border-b border-slate-200 whitespace-nowrap">Años</th>
+                    <th class="px-3.5 py-3 font-bold">Montadora</th>
+                    <th class="px-3.5 py-3 font-bold">Vehículo</th>
+                    <th class="px-3.5 py-3 font-bold whitespace-nowrap">Años</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                   @for (app of produto.aplicacoesVeiculo; track app.id ?? $index) {
                     <tr class="hover:bg-slate-50">
-                      <td class="px-3 py-3 font-bold text-slate-700">{{ app.montadora }}</td>
-                      <td class="px-3 py-3 text-slate-600">{{ app.veiculo }}</td>
-                      <td class="px-3 py-3 text-slate-500 whitespace-nowrap">{{ formatearAnos(app.anoInicio, app.anoFim) }}</td>
+                      <td class="px-3.5 py-3 font-bold text-brand-navy-900">{{ app.montadora }}</td>
+                      <td class="px-3.5 py-3 text-slate-700">{{ app.veiculo }}</td>
+                      <td class="px-3.5 py-3 text-slate-500 whitespace-nowrap font-mono text-xs">{{ formatearAnos(app.anoInicio, app.anoFim) }}</td>
                     </tr>
                   }
                 </tbody>
@@ -98,21 +185,38 @@
           }
         } @else {
           @if (produto.codigosCruzados.length === 0) {
-            <div class="py-10 text-center text-slate-400"><i class="fa-solid fa-barcode text-3xl mb-2"></i><p class="text-sm">Sin códigos equivalentes.</p></div>
+            <div class="py-12 text-center text-slate-400">
+              <i class="fa-solid fa-barcode text-3xl mb-2 opacity-60"></i>
+              <p class="text-sm font-semibold">Sin códigos equivalentes registrados.</p>
+            </div>
           } @else {
-            <div class="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+            <div class="rounded-xl border border-slate-200 bg-white shadow-xs overflow-hidden">
               <table class="w-full text-left text-sm">
-                <thead class="bg-slate-100 text-xs uppercase text-slate-600">
+                <thead class="bg-brand-navy-900 text-[11px] uppercase text-slate-200">
                   <tr>
-                    <th class="px-3 py-3 font-bold border-b border-slate-200">Marca</th>
-                    <th class="px-3 py-3 font-bold border-b border-slate-200">Código Equivalente</th>
+                    <th class="px-3.5 py-3 font-bold">Marca</th>
+                    <th class="px-3.5 py-3 font-bold">Código Equivalente</th>
+                    <th class="px-3.5 py-3 text-right font-bold">Copiar</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                   @for (cod of produto.codigosCruzados; track cod.id ?? $index) {
                     <tr class="hover:bg-slate-50">
-                      <td class="px-3 py-3 font-bold text-slate-700">{{ cod.marcaFabricante }}</td>
-                      <td class="px-3 py-3 font-mono text-brand-navy-600 font-bold tracking-wide">{{ cod.codigo }}</td>
+                      <td class="px-3.5 py-3 font-bold text-slate-700">{{ cod.marcaFabricante }}</td>
+                      <td class="px-3.5 py-3 font-mono text-brand-navy-700 font-bold tracking-wide">{{ cod.codigo }}</td>
+                      <td class="px-3.5 py-3 text-right">
+                        <button
+                          type="button"
+                          (click)="copiarCodigo(cod.codigo)"
+                          class="inline-flex items-center gap-1 rounded-lg bg-slate-100 hover:bg-brand-amber hover:text-brand-navy-950 px-2.5 py-1 text-xs font-bold text-slate-600 transition cursor-pointer"
+                        >
+                          @if (codigoCopiado() === cod.codigo) {
+                            <i class="fa-solid fa-check text-emerald-600"></i>
+                          } @else {
+                            <i class="fa-regular fa-copy"></i>
+                          }
+                        </button>
+                      </td>
                     </tr>
                   }
                 </tbody>
@@ -124,3 +228,25 @@
     </div>
   </div>
 </div>
+
+<!-- LIGHTBOX / ZOOM DA FOTO -->
+@if (zoomAbierto() && fotoAtual()) {
+  <div
+    class="fixed inset-0 z-[60] flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm animate-fade-in"
+    (click)="zoomAbierto.set(false)"
+  >
+    <button
+      type="button"
+      (click)="zoomAbierto.set(false)"
+      class="absolute top-4 right-4 h-11 w-11 rounded-full bg-white/15 text-white hover:bg-brand-amber hover:text-brand-navy-950 transition flex items-center justify-center cursor-pointer"
+    >
+      <i class="fa-solid fa-xmark text-xl"></i>
+    </button>
+    <img
+      [src]="fotoAtual()"
+      [alt]="produto.nomePeca"
+      class="max-h-[90vh] max-w-[92vw] object-contain rounded-xl bg-white p-3 shadow-2xl"
+      (click)="$event.stopPropagation()"
+    />
+  </div>
+}
