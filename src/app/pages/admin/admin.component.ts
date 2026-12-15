@@ -76,6 +76,15 @@ export class AdminComponent implements OnInit, OnDestroy {
   readonly codigosOem = signal<CodigoCruzado[]>([]);
   readonly galeriaAdmin = signal<FotoGaleriaItem[]>([]);
 
+  // Colagem em lote (OEM e Aplicações)
+  readonly mostrarLoteOem = signal(false);
+  readonly marcaLoteOem = new FormControl('OEM', { nonNullable: true });
+  readonly textoLoteOem = new FormControl('', { nonNullable: true });
+
+  readonly mostrarLoteAplicacoes = signal(false);
+  readonly montadoraLote = new FormControl('', { nonNullable: true });
+  readonly textoLoteAplicacoes = new FormControl('', { nonNullable: true });
+
   previewProducto: string | null = null;
   archivoCsv: File | null = null;
 
@@ -600,6 +609,44 @@ export class AdminComponent implements OnInit, OnDestroy {
 
   agregarCodigo(): void {
     this.codigosOem.update((c) => [...c, { marcaFabricante: '', codigo: '' }]);
+  }
+
+  aplicarLoteOem(): void {
+    const bruto = this.textoLoteOem.value.trim();
+    if (!bruto) return;
+    const marca = this.marcaLoteOem.value.trim() || 'OEM';
+    const itens = bruto
+      .split(/[\r\n,;]+/)
+      .map((s) => s.trim())
+      .filter((s) => s.length > 0);
+
+    if (itens.length > 0) {
+      this.codigosOem.update((atual) => [
+        ...atual,
+        ...itens.map((codigo) => ({ marcaFabricante: marca, codigo })),
+      ]);
+    }
+    this.textoLoteOem.reset('');
+    this.mostrarLoteOem.set(false);
+  }
+
+  aplicarLoteAplicacoes(): void {
+    const bruto = this.textoLoteAplicacoes.value.trim();
+    if (!bruto) return;
+    const montadora = this.montadoraLote.value.trim() || 'VARIOS';
+    const itens = bruto
+      .split(/[\r\n;]+/)
+      .map((s) => s.trim())
+      .filter((s) => s.length > 0);
+
+    if (itens.length > 0) {
+      this.aplicacoes.update((atual) => [
+        ...atual,
+        ...itens.map((veiculo) => ({ montadora, veiculo, anoInicio: null, anoFim: null })),
+      ]);
+    }
+    this.textoLoteAplicacoes.reset('');
+    this.mostrarLoteAplicacoes.set(false);
   }
 
   removerCodigo(idx: number): void {

@@ -174,9 +174,9 @@
                 <tbody class="divide-y divide-slate-100">
                   @for (app of produto.aplicacoesVeiculo; track app.id ?? $index) {
                     <tr class="hover:bg-slate-50">
-                      <td class="px-3.5 py-3 font-bold text-brand-navy-900">{{ app.montadora }}</td>
-                      <td class="px-3.5 py-3 text-slate-700">{{ app.veiculo }}</td>
-                      <td class="px-3.5 py-3 text-slate-500 whitespace-nowrap font-mono text-xs">{{ formatearAnos(app.anoInicio, app.anoFim) }}</td>
+                      <td class="px-3.5 py-3 font-bold text-brand-navy-900 align-top">{{ app.montadora }}</td>
+                      <td class="px-3.5 py-3 text-slate-700 break-words whitespace-pre-line align-top">{{ app.veiculo }}</td>
+                      <td class="px-3.5 py-3 text-slate-500 whitespace-nowrap font-mono text-xs align-top">{{ formatearAnos(app.anoInicio, app.anoFim) }}</td>
                     </tr>
                   }
                 </tbody>
@@ -202,9 +202,9 @@
                 <tbody class="divide-y divide-slate-100">
                   @for (cod of produto.codigosCruzados; track cod.id ?? $index) {
                     <tr class="hover:bg-slate-50">
-                      <td class="px-3.5 py-3 font-bold text-slate-700">{{ cod.marcaFabricante }}</td>
-                      <td class="px-3.5 py-3 font-mono text-brand-navy-700 font-bold tracking-wide">{{ cod.codigo }}</td>
-                      <td class="px-3.5 py-3 text-right">
+                      <td class="px-3.5 py-3 font-bold text-slate-700 align-top">{{ cod.marcaFabricante }}</td>
+                      <td class="px-3.5 py-3 font-mono text-brand-navy-700 font-bold tracking-wide break-all whitespace-pre-line align-top">{{ cod.codigo }}</td>
+                      <td class="px-3.5 py-3 text-right align-top">
                         <button
                           type="button"
                           (click)="copiarCodigo(cod.codigo)"

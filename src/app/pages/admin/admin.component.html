@@ -370,41 +370,87 @@
               <div class="grid grid-cols-1 gap-5 pt-2">
                 <!-- Códigos OEM -->
                 <div class="rounded-xl border border-slate-200 bg-white overflow-hidden">
-                  <div class="flex items-center justify-between bg-slate-50 px-4 py-3 border-b border-slate-200">
+                  <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 px-4 py-3 border-b border-slate-200">
                     <h4 class="font-bold text-slate-700 text-sm">
                       <i class="fa-solid fa-barcode mr-2 text-brand-navy-700"></i>Códigos OEM / Equivalentes
                       <span class="ml-1 text-xs font-normal text-slate-400">({{ codigosOem().length }})</span>
                     </h4>
-                    <button
-                      type="button"
-                      (click)="agregarCodigo()"
-                      class="text-xs font-bold bg-brand-navy-900 text-brand-amber px-3 py-1.5 rounded-lg hover:bg-brand-navy-800 transition cursor-pointer"
-                    >
-                      <i class="fa-solid fa-plus mr-1"></i> Añadir
-                    </button>
+                    <div class="flex items-center gap-2">
+                      <button
+                        type="button"
+                        (click)="mostrarLoteOem.update(v => !v)"
+                        class="text-xs font-bold bg-white border border-slate-300 text-slate-700 px-3 py-1.5 rounded-lg hover:border-brand-amber hover:text-brand-navy-900 transition cursor-pointer"
+                      >
+                        <i class="fa-solid fa-paste mr-1"></i> Pegar varios
+                      </button>
+                      <button
+                        type="button"
+                        (click)="agregarCodigo()"
+                        class="text-xs font-bold bg-brand-navy-900 text-brand-amber px-3 py-1.5 rounded-lg hover:bg-brand-navy-800 transition cursor-pointer"
+                      >
+                        <i class="fa-solid fa-plus mr-1"></i> Añadir
+                      </button>
+                    </div>
                   </div>
-                  <div class="p-3.5 space-y-2 bg-slate-50/50">
+
+                  @if (mostrarLoteOem()) {
+                    <div class="p-3.5 bg-amber-50/70 border-b border-amber-200 space-y-2.5">
+                      <p class="text-xs font-bold text-brand-navy-900">
+                        <i class="fa-solid fa-wand-magic-sparkles mr-1 text-brand-amber-dark"></i>
+                        Pegue varios códigos separados por línea, coma (,) o punto y coma (;):
+                      </p>
+                      <input
+                        type="text"
+                        [formControl]="marcaLoteOem"
+                        placeholder="Marca para estos códigos (Ej: BOSCH, VALEO, OEM)"
+                        class="w-full rounded-lg border border-amber-300 bg-white px-3 py-2 text-xs font-bold outline-none focus:border-brand-navy-800"
+                      />
+                      <textarea
+                        [formControl]="textoLoteOem"
+                        rows="3"
+                        placeholder="Ej:&#10;0124325003&#10;0124325012, 037903025M"
+                        class="w-full rounded-lg border border-amber-300 bg-white px-3 py-2 text-xs font-mono outline-none focus:border-brand-navy-800"
+                      ></textarea>
+                      <div class="flex justify-end gap-2">
+                        <button
+                          type="button"
+                          (click)="mostrarLoteOem.set(false)"
+                          class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-white cursor-pointer"
+                        >
+                          Cancelar
+                        </button>
+                        <button
+                          type="button"
+                          (click)="aplicarLoteOem()"
+                          class="px-4 py-1.5 rounded-lg bg-brand-navy-900 text-brand-amber text-xs font-bold hover:bg-brand-navy-800 cursor-pointer"
+                        >
+                          <i class="fa-solid fa-check mr-1"></i> Agregar todos
+                        </button>
+                      </div>
+                    </div>
+                  }
+
+                  <div class="p-3.5 space-y-2.5 bg-slate-50/50">
                     @if (codigosOem().length === 0) {
                       <p class="text-xs text-slate-400 text-center py-2">Sin códigos OEM registrados.</p>
                     }
                     @for (c of codigosOem(); track $index) {
-                      <div class="flex items-center gap-2">
+                      <div class="flex items-start gap-2">
                         <input
                           type="text"
-                          maxlength="100"
+                          maxlength="255"
                           [value]="c.marcaFabricante"
                           (input)="actualizarCodigo($index, 'marcaFabricante', $any($event.target).value)"
                           placeholder="Marca (Ej: Bosch)"
-                          class="w-2/5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-brand-amber"
+                          class="w-1/3 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-brand-amber"
                         />
-                        <input
-                          type="text"
-                          maxlength="80"
+                        <textarea
+                          rows="2"
                           [value]="c.codigo"
                           (input)="actualizarCodigo($index, 'codigo', $any($event.target).value)"
-                          placeholder="Código"
-                          class="flex-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-brand-amber font-mono"
-                        />
+                          placeholder="Código(s) OEM sin límite de caracteres"
+                          class="flex-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-brand-amber font-mono resize-y"
+                        ></textarea>
                         <button
                           type="button"
                           (click)="removerCodigo($index)"
@@ -420,42 +466,88 @@
 
                 <!-- Aplicações -->
                 <div class="rounded-xl border border-slate-200 bg-white overflow-hidden">
-                  <div class="flex items-center justify-between bg-slate-50 px-4 py-3 border-b border-slate-200">
+                  <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 px-4 py-3 border-b border-slate-200">
                     <h4 class="font-bold text-slate-700 text-sm">
                       <i class="fa-solid fa-car mr-2 text-brand-navy-700"></i>Aplicaciones de Vehículos
                       <span class="ml-1 text-xs font-normal text-slate-400">({{ aplicacoes().length }})</span>
                     </h4>
-                    <button
-                      type="button"
-                      (click)="agregarAplicacao()"
-                      class="text-xs font-bold bg-brand-navy-900 text-brand-amber px-3 py-1.5 rounded-lg hover:bg-brand-navy-800 transition cursor-pointer"
-                    >
-                      <i class="fa-solid fa-plus mr-1"></i> Añadir
-                    </button>
+                    <div class="flex items-center gap-2">
+                      <button
+                        type="button"
+                        (click)="mostrarLoteAplicacoes.update(v => !v)"
+                        class="text-xs font-bold bg-white border border-slate-300 text-slate-700 px-3 py-1.5 rounded-lg hover:border-brand-amber hover:text-brand-navy-900 transition cursor-pointer"
+                      >
+                        <i class="fa-solid fa-paste mr-1"></i> Pegar varios
+                      </button>
+                      <button
+                        type="button"
+                        (click)="agregarAplicacao()"
+                        class="text-xs font-bold bg-brand-navy-900 text-brand-amber px-3 py-1.5 rounded-lg hover:bg-brand-navy-800 transition cursor-pointer"
+                      >
+                        <i class="fa-solid fa-plus mr-1"></i> Añadir
+                      </button>
+                    </div>
                   </div>
+
+                  @if (mostrarLoteAplicacoes()) {
+                    <div class="p-3.5 bg-amber-50/70 border-b border-amber-200 space-y-2.5">
+                      <p class="text-xs font-bold text-brand-navy-900">
+                        <i class="fa-solid fa-wand-magic-sparkles mr-1 text-brand-amber-dark"></i>
+                        Pegue varios vehículos (uno por línea o separados por punto y coma):
+                      </p>
+                      <input
+                        type="text"
+                        [formControl]="montadoraLote"
+                        placeholder="Montadora para estos vehículos (Ej: TOYOTA, VW, VARIOS)"
+                        class="w-full rounded-lg border border-amber-300 bg-white px-3 py-2 text-xs font-bold outline-none focus:border-brand-navy-800"
+                      />
+                      <textarea
+                        [formControl]="textoLoteAplicacoes"
+                        rows="3"
+                        placeholder="Ej:&#10;Hilux 2.8 2016-2024&#10;Fortuner 2.8&#10;Hiace 2.8"
+                        class="w-full rounded-lg border border-amber-300 bg-white px-3 py-2 text-xs outline-none focus:border-brand-navy-800"
+                      ></textarea>
+                      <div class="flex justify-end gap-2">
+                        <button
+                          type="button"
+                          (click)="mostrarLoteAplicacoes.set(false)"
+                          class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-white cursor-pointer"
+                        >
+                          Cancelar
+                        </button>
+                        <button
+                          type="button"
+                          (click)="aplicarLoteAplicacoes()"
+                          class="px-4 py-1.5 rounded-lg bg-brand-navy-900 text-brand-amber text-xs font-bold hover:bg-brand-navy-800 cursor-pointer"
+                        >
+                          <i class="fa-solid fa-check mr-1"></i> Agregar todos
+                        </button>
+                      </div>
+                    </div>
+                  }
+
                   <div class="p-3.5 space-y-2.5 bg-slate-50/50">
                     @if (aplicacoes().length === 0) {
                       <p class="text-xs text-slate-400 text-center py-2">Sin aplicaciones registradas.</p>
                     }
                     @for (a of aplicacoes(); track $index) {
                       <div class="p-3 bg-white border border-slate-200 rounded-xl space-y-2">
-                        <div class="flex items-center gap-2">
+                        <div class="flex items-start gap-2">
                           <input
                             type="text"
-                            maxlength="80"
+                            maxlength="255"
                             [value]="a.montadora"
                             (input)="actualizarAplicacao($index, 'montadora', $any($event.target).value)"
                             placeholder="Montadora (Ej: Toyota)"
-                            class="w-1/2 rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-brand-amber"
+                            class="w-1/3 rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-brand-amber"
                           />
-                          <input
-                            type="text"
-                            maxlength="120"
+                          <textarea
+                            rows="2"
                             [value]="a.veiculo"
                             (input)="actualizarAplicacao($index, 'veiculo', $any($event.target).value)"
-                            placeholder="Vehículo (Ej: Hilux 2.8)"
-                            class="w-1/2 rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-brand-amber"
-                          />
+                            placeholder="Vehículo(s) / modelos sin límite de caracteres"
+                            class="flex-1 rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-brand-amber resize-y"
+                          ></textarea>
                           <button
                             type="button"
                             (click)="removerAplicacao($index)"
